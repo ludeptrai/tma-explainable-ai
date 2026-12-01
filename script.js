@@ -5,6 +5,155 @@
 (function () {
   'use strict';
 
+  /* ---------- 0. Smooth Scroll Engine (Wheel Momentum + Eased Anchor Links) ---------- */
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let wheelCurrentY = window.scrollY || window.pageYOffset;
+  let wheelTargetY = wheelCurrentY;
+  let wheelRafId = null;
+  let anchorRafId = null;
+  let isProgrammaticScroll = false;
+
+  function maxScrollY() {
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function stopWheelLoop() {
+    if (wheelRafId !== null) {
+      cancelAnimationFrame(wheelRafId);
+      wheelRafId = null;
+    }
+  }
+
+  function stopAnchorLoop() {
+    if (anchorRafId !== null) {
+      cancelAnimationFrame(anchorRafId);
+      anchorRafId = null;
+    }
+    isProgrammaticScroll = false;
+  }
+
+  function smoothScrollTo(targetY, duration) {
+    const clampedTarget = Math.max(0, Math.min(maxScrollY(), targetY));
+    if (prefersReducedMotion) {
+      window.scrollTo(0, clampedTarget);
+      return;
+    }
+
+    stopWheelLoop();
+    stopAnchorLoop();
+    isProgrammaticScroll = true;
+
+    const startY = window.scrollY || window.pageYOffset;
+    const distance = clampedTarget - startY;
+    const totalDuration = duration || Math.min(900, Math.max(480, Math.abs(distance) * 0.45));
+    const startTime = performance.now();
+
+    function step(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / totalDuration);
+      const nextY = startY + distance * easeInOutCubic(progress);
+
+      window.scrollTo(0, nextY);
+      wheelCurrentY = nextY;
+      wheelTargetY = nextY;
+
+      if (progress < 1) {
+        anchorRafId = requestAnimationFrame(step);
+      } else {
+        anchorRafId = null;
+        isProgrammaticScroll = false;
+        wheelCurrentY = clampedTarget;
+        wheelTargetY = clampedTarget;
+      }
+    }
+
+    anchorRafId = requestAnimationFrame(step);
+  }
+
+  function getTargetScrollY(el) {
+    const rectTop = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset);
+    const marginTop = parseFloat(window.getComputedStyle(el).scrollMarginTop) || 0;
+    return Math.max(0, rectTop - marginTop);
+  }
+
+  if (!prefersReducedMotion) {
+    document.documentElement.classList.add('js-smooth-scroll');
+
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        if (e.ctrlKey || e.metaKey) return;
+        const scrollable = e.target && e.target.closest('pre, .sticky-tabs, textarea, select, [data-scrollable]');
+        if (scrollable && scrollable.scrollHeight > scrollable.clientHeight) return;
+
+        e.preventDefault();
+        stopAnchorLoop();
+
+        if (wheelRafId === null) {
+          wheelCurrentY = window.scrollY || window.pageYOffset;
+          wheelTargetY = wheelCurrentY;
+        }
+
+        let delta = e.deltaY;
+        if (e.deltaMode === 1) delta *= 36;
+        else if (e.deltaMode === 2) delta *= window.innerHeight;
+
+        wheelTargetY = Math.max(0, Math.min(maxScrollY(), wheelTargetY + delta));
+
+        function tickWheel() {
+          const diff = wheelTargetY - wheelCurrentY;
+          if (Math.abs(diff) < 0.6) {
+            wheelCurrentY = wheelTargetY;
+            window.scrollTo(0, wheelTargetY);
+            wheelRafId = null;
+            return;
+          }
+          wheelCurrentY += diff * 0.14;
+          isProgrammaticScroll = true;
+          window.scrollTo(0, wheelCurrentY);
+          isProgrammaticScroll = false;
+          wheelRafId = requestAnimationFrame(tickWheel);
+        }
+
+        if (wheelRafId === null) {
+          wheelRafId = requestAnimationFrame(tickWheel);
+        }
+      },
+      { passive: false }
+    );
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!isProgrammaticScroll && wheelRafId === null) {
+          wheelCurrentY = window.scrollY || window.pageYOffset;
+          wheelTargetY = wheelCurrentY;
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // Smooth scroll on all internal #anchor hyperlinks
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+      const targetEl = document.getElementById(href.slice(1));
+      if (!targetEl) return;
+
+      e.preventDefault();
+      smoothScrollTo(getTargetScrollY(targetEl));
+      if (history.pushState) {
+        history.pushState(null, '', href);
+      }
+    });
+  });
+
   /* ---------- 1. Header Scroll State & Back-to-Top ---------- */
   const header = document.getElementById('siteHeader');
   const backToTop = document.getElementById('backToTop');
@@ -20,7 +169,7 @@
 
   if (backToTop) {
     backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      smoothScrollTo(0, 720);
     });
   }
 
@@ -77,7 +226,7 @@
       tip.textContent = sec.dataset.sectionName || sec.id;
       btn.appendChild(tip);
       btn.addEventListener('click', () => {
-        sec.scrollIntoView({ behavior: 'smooth' });
+        smoothScrollTo(getTargetScrollY(sec));
       });
       dotNav.appendChild(btn);
     });

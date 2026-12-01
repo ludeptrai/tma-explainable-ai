@@ -52,6 +52,10 @@ html {
   font-size: 16px;
 }
 
+html.js-smooth-scroll {
+  scroll-behavior: auto;
+}
+
 body {
   font-family: var(--font-body);
   color: var(--text-dark);
@@ -288,8 +292,28 @@ body {
   gap: clamp(28px, 4vw, 68px);
 }
 
-.hero-left { flex: 0 0 44%; }
-.hero-right { flex: 1; min-width: 0; }
+/* Hero Entrance Animation (ease-in-out) */
+@keyframes heroAppear {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-left {
+  flex: 0 0 44%;
+  animation: heroAppear 0.7s ease-in-out both;
+}
+
+.hero-right {
+  flex: 1;
+  min-width: 0;
+  animation: heroAppear 0.75s ease-in-out 0.12s both;
+}
 
 .hero-badge {
   display: inline-flex;
@@ -755,10 +779,54 @@ body {
 
 [data-reveal] {
   opacity: 0;
-  transform: translateY(44px) scale(0.97);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(36px) scale(0.98);
+  transition: opacity 0.65s ease-in-out, transform 0.65s ease-in-out;
 }
 [data-reveal].revealed { opacity: 1; transform: translateY(0) scale(1); }
+
+/* Staggered ease-in-out entrance for cards inside revealed grids */
+[data-reveal] .why-card,
+[data-reveal] .factory-left-card,
+[data-reveal] .factory-output-card,
+[data-reveal] .ip-node,
+[data-reveal] .gradient-border-card {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.55s ease-in-out,
+    transform 0.55s ease-in-out,
+    box-shadow 0.35s ease-in-out,
+    border-color 0.3s ease-in-out;
+}
+
+[data-reveal].revealed .why-card,
+[data-reveal].revealed .factory-left-card,
+[data-reveal].revealed .factory-output-card,
+[data-reveal].revealed .ip-node,
+[data-reveal].revealed .gradient-border-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal].revealed .why-card:nth-child(2),
+[data-reveal].revealed .factory-left-card:nth-child(2),
+[data-reveal].revealed .factory-output-card:nth-child(2),
+[data-reveal].revealed .ip-node:nth-child(3),
+[data-reveal].revealed .gradient-border-card:nth-child(2) { transition-delay: 0.08s; }
+
+[data-reveal].revealed .why-card:nth-child(3),
+[data-reveal].revealed .factory-left-card:nth-child(3),
+[data-reveal].revealed .factory-output-card:nth-child(3),
+[data-reveal].revealed .ip-node:nth-child(5),
+[data-reveal].revealed .gradient-border-card:nth-child(3) { transition-delay: 0.16s; }
+
+[data-reveal].revealed .why-card:nth-child(4),
+[data-reveal].revealed .factory-left-card:nth-child(4),
+[data-reveal].revealed .factory-output-card:nth-child(4),
+[data-reveal].revealed .ip-node:nth-child(7),
+[data-reveal].revealed .gradient-border-card:nth-child(4) { transition-delay: 0.24s; }
+
+[data-reveal].revealed .ip-node:nth-child(9) { transition-delay: 0.32s; }
 
 /* ==================== SECTION 1: COMBINED WHY XAI CARDS & UNIFIED COMPARISON ==================== */
 .why-card {
@@ -1343,7 +1411,7 @@ body {
   box-shadow: 0 0 8px var(--blue-glow);
   transform: translateY(-50%) scaleX(0);
   transform-origin: left;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.55s ease-in-out;
   transition-delay: calc((var(--index) + 0.1) * var(--step-time));
 }
 
@@ -1359,7 +1427,7 @@ body {
   border-top: 6px solid transparent;
   border-bottom: 6px solid transparent;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.35s ease-in-out;
   transition-delay: calc((var(--index) + 1) * var(--step-time));
 }
 .compact-timeline.revealed .ct-step.last .ct-track::after { opacity: 1; }
@@ -1381,7 +1449,7 @@ body {
   box-shadow: 0 6px 16px rgba(0, 148, 255, 0.3);
   transform: scale(0.4);
   opacity: 0;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  transition: transform 0.45s ease-in-out, opacity 0.45s ease-in-out;
   transition-delay: calc((var(--index) + 0.4) * var(--step-time));
 }
 .compact-timeline.revealed .ct-dot { transform: scale(1); opacity: 1; }
@@ -1396,7 +1464,7 @@ body {
   box-shadow: var(--shadow-sm);
   opacity: 0;
   transform: translateY(18px);
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, box-shadow 0.3s ease;
+  transition: transform 0.55s ease-in-out, opacity 0.55s ease-in-out, box-shadow 0.3s ease-in-out;
   transition-delay: calc((var(--index) + 0.5) * var(--step-time));
 }
 .compact-timeline.revealed .ct-card { opacity: 1; transform: translateY(0); }
@@ -1429,7 +1497,7 @@ body {
 .cs-tab-btn strong { font-family: var(--font-display); font-size: 18.5px; color: var(--navy); }
 .cs-domain { font-size: 13.5px; color: var(--text-muted); }
 
-.cs-panel { display: none; animation: fadeSlideIn 0.4s ease; }
+.cs-panel { display: none; animation: fadeSlideIn 0.45s ease-in-out; }
 .cs-panel.active { display: block; }
 
 @keyframes fadeSlideIn {
@@ -1626,7 +1694,7 @@ body {
 }
 .diag-tab.active, .diag-tab:hover { background: var(--blue-primary); color: #ffffff; border-color: transparent; }
 
-.diag-panel { display: none; animation: fadeSlideIn 0.35s ease; }
+.diag-panel { display: none; animation: fadeSlideIn 0.4s ease-in-out; }
 .diag-panel.active { display: block; }
 
 .diag-2-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
@@ -1789,5 +1857,10 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  [data-reveal] { opacity: 1; transform: none; }
+  [data-reveal],
+  [data-reveal] .why-card,
+  [data-reveal] .factory-left-card,
+  [data-reveal] .factory-output-card,
+  [data-reveal] .ip-node,
+  [data-reveal] .gradient-border-card { opacity: 1; transform: none; }
 }
