@@ -86,6 +86,7 @@
     window.addEventListener(
       'wheel',
       (e) => {
+        if (document.body.classList.contains('modal-open')) return;
         if (e.ctrlKey || e.metaKey) return;
         const scrollable = e.target && e.target.closest('pre, .sticky-tabs, textarea, select, [data-scrollable]');
         if (scrollable && scrollable.scrollHeight > scrollable.clientHeight) return;
@@ -332,21 +333,112 @@
     });
   });
 
-  /* ---------- 6. Case Study Switcher ---------- */
-  const csTabs = document.querySelectorAll('.cs-tab-btn');
+  /* ---------- 6. Case Study 3-Card Tabs & Near-Fullscreen Modal ---------- */
+  const csCards = document.querySelectorAll('.cs-card[data-cs]');
   const csPanels = document.querySelectorAll('.cs-panel');
+  const csModalBackdrop = document.getElementById('csModalBackdrop');
+  const csModalClose = document.getElementById('csModalClose');
+  const csModalTitle = document.getElementById('csModalTitle');
+  const csModalBadge = document.getElementById('csModalBadge');
+  const csModalBody = document.getElementById('csModalBody');
+  const modalPanes = document.querySelectorAll('.cs-modal-pane');
+  const modalSwitchBtns = document.querySelectorAll('[data-modal-switch]');
 
-  csTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const targetId = `cs-${tab.dataset.cs}`;
-      csTabs.forEach((t) => {
-        t.classList.toggle('active', t === tab);
-        t.setAttribute('aria-selected', String(t === tab));
-      });
-      csPanels.forEach((p) => {
-        p.classList.toggle('active', p.id === targetId);
-      });
+  const modalMeta = {
+    credit: {
+      badge: 'Case Study 01 • Commercial Credit Risk Assessment',
+      title: 'ANZ Non-Bank Lender — Hybrid Scorecard, SHAP & Model Risk Diagnostics',
+    },
+    fmcg: {
+      badge: 'Case Study 02 • FMCG Demand Forecasting & S&OP',
+      title: 'Vietnamese FMCG Manufacturer — 118→5 Feature Mapping & What-If Simulator',
+    },
+    cdp: {
+      badge: 'Case Study 03 • Customer Data Platform (Asia • Since 2020)',
+      title: '360° Customer Profile, Dynamic Segmentation, CLV & Churn Prediction',
+    },
+  };
+
+  function selectCaseTab(key) {
+    const targetId = `cs-${key}`;
+    csCards.forEach((card) => {
+      const active = card.dataset.cs === key;
+      card.classList.toggle('active', active);
+      card.setAttribute('aria-selected', String(active));
     });
+    csPanels.forEach((p) => {
+      p.classList.toggle('active', p.id === targetId);
+    });
+  }
+
+  function setModalPane(key) {
+    const meta = modalMeta[key] || modalMeta.credit;
+    if (csModalBadge) csModalBadge.textContent = meta.badge;
+    if (csModalTitle) csModalTitle.textContent = meta.title;
+    modalPanes.forEach((pane) => {
+      pane.classList.toggle('active', pane.id === `modal-pane-${key}`);
+    });
+    modalSwitchBtns.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.modalSwitch === key);
+    });
+    if (csModalBody) csModalBody.scrollTop = 0;
+  }
+
+  function openCaseModal(key) {
+    selectCaseTab(key);
+    setModalPane(key);
+    if (csModalBackdrop) {
+      csModalBackdrop.classList.add('open');
+      csModalBackdrop.setAttribute('aria-hidden', 'false');
+    }
+    document.body.classList.add('modal-open');
+  }
+
+  function closeCaseModal() {
+    if (csModalBackdrop) {
+      csModalBackdrop.classList.remove('open');
+      csModalBackdrop.setAttribute('aria-hidden', 'true');
+    }
+    document.body.classList.remove('modal-open');
+  }
+
+  csCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      selectCaseTab(card.dataset.cs);
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectCaseTab(card.dataset.cs);
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-modal-open]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openCaseModal(btn.dataset.modalOpen);
+    });
+  });
+
+  modalSwitchBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.modalSwitch;
+      selectCaseTab(key);
+      setModalPane(key);
+    });
+  });
+
+  if (csModalClose) csModalClose.addEventListener('click', closeCaseModal);
+  if (csModalBackdrop) {
+    csModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === csModalBackdrop) closeCaseModal();
+    });
+  }
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && csModalBackdrop && csModalBackdrop.classList.contains('open')) {
+      closeCaseModal();
+    }
   });
 
   /* ---------- 7. Case Study 1: Sanitized Credit Risk SHAP Simulator (0-800) ---------- */
@@ -422,8 +514,8 @@
   const simConfVal = document.getElementById('simConfVal');
   const simPosPills = document.getElementById('simPosPills');
   const simNegPills = document.getElementById('simNegPills');
-  const swBaseline = document.getElementById('swBaseline');
-  const shapRows = document.getElementById('shapRows');
+  const modalSwBaseline = document.getElementById('modalSwBaseline');
+  const modalShapRows = document.getElementById('modalShapRows');
   const sgMarker = document.getElementById('sgMarker');
   const sgMarkerVal = document.getElementById('sgMarkerVal');
   const wfGaugeLabel = document.getElementById('wfGaugeLabel');
@@ -502,7 +594,7 @@
     if (simProb) simProb.textContent = c.prob.toFixed(3);
     if (simConfFill) simConfFill.style.width = `${c.conf}%`;
     if (simConfVal) simConfVal.textContent = `${c.conf}%`;
-    if (swBaseline) swBaseline.textContent = `Base E[f(X)] = ${c.base.toFixed(3)} → f(x) = ${c.prob.toFixed(3)}`;
+    if (modalSwBaseline) modalSwBaseline.textContent = `Base E[f(X)] = ${c.base.toFixed(3)} → f(x) = ${c.prob.toFixed(3)}`;
     if (sgMarker) sgMarker.style.left = `${(c.score / 800) * 100}%`;
     if (sgMarkerVal) sgMarkerVal.textContent = String(c.score);
     if (wfGaugeLabel) wfGaugeLabel.textContent = c.bandLabel;
@@ -514,26 +606,26 @@
       simNegPills.innerHTML = c.neg.map((n) => `<span class="drv-pill neg">${n}</span>`).join('');
     }
 
-    if (shapRows) {
-      const maxAbs = Math.max(...c.shap.map((s) => Math.abs(s.val)), 0.05);
-      shapRows.innerHTML = c.shap
-        .map((item) => {
-          const isPos = item.val >= 0;
-          const pct = Math.min(48, Math.round((Math.abs(item.val) / maxAbs) * 46));
-          const sign = isPos ? '+' : '';
-          return `
-            <div class="sw-row">
-              <span class="sw-feat" title="${item.name}">${item.name}</span>
-              <div class="sw-bar-area">
-                <span class="sw-zero-line"></span>
-                <div class="sw-bar ${isPos ? 'pos' : 'neg'}" style="width:${pct}%"></div>
-              </div>
-              <span class="sw-val ${isPos ? 'pos' : 'neg'}">${sign}${item.val.toFixed(3)}</span>
+    const maxAbs = Math.max(...c.shap.map((s) => Math.abs(s.val)), 0.05);
+    const shapMarkup = c.shap
+      .map((item) => {
+        const isPos = item.val >= 0;
+        const pct = Math.min(48, Math.round((Math.abs(item.val) / maxAbs) * 46));
+        const sign = isPos ? '+' : '';
+        return `
+          <div class="sw-row">
+            <span class="sw-feat" title="${item.name}">${item.name}</span>
+            <div class="sw-bar-area">
+              <span class="sw-zero-line"></span>
+              <div class="sw-bar ${isPos ? 'pos' : 'neg'}" style="width:${pct}%"></div>
             </div>
-          `;
-        })
-        .join('');
-    }
+            <span class="sw-val ${isPos ? 'pos' : 'neg'}">${sign}${item.val.toFixed(3)}</span>
+          </div>
+        `;
+      })
+      .join('');
+
+    if (modalShapRows) modalShapRows.innerHTML = shapMarkup;
 
     renderWaterfallSvg(c);
   }
@@ -570,6 +662,29 @@
         <em class="gs-val">+${d.val.toFixed(3)}</em>
       </div>`
       )
+      .join('');
+  }
+
+  /* Render FMCG Basic Preview Bars & Placeholder Sample Bars */
+  const fmcgBasicDrivers = document.getElementById('fmcgBasicDrivers');
+  if (fmcgBasicDrivers) {
+    const baseFmcg = [
+      { name: 'Baseline Demand & Trend', vars: '68 vars (lags, rolling, lifecycle)', pct: 77 },
+      { name: 'Seasonality & Lunar Calendar', vars: '27 vars (Tet, Mid-Autumn, YoY)', pct: 18 },
+      { name: 'Distribution & Coverage', vars: '7 vars (active outlets, orders)', pct: 3 },
+      { name: 'Price & Promotions', vars: '6 vars (discount depth, price)', pct: -2 },
+    ];
+    fmcgBasicDrivers.innerHTML = baseFmcg
+      .map((d) => {
+        const isNeg = d.pct < 0;
+        const sign = d.pct > 0 ? '+' : '';
+        return `
+          <div class="fmcg-drv-row">
+            <div class="fdr-name"><strong>${d.name}</strong><span>${d.vars}</span></div>
+            <div class="fdr-track"><div class="fdr-fill ${isNeg ? 'neg' : ''}" style="width:${Math.abs(d.pct)}%"></div></div>
+            <span class="fdr-val">${sign}${d.pct}%</span>
+          </div>`;
+      })
       .join('');
   }
 

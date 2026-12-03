@@ -71,10 +71,6 @@
 
       <div class="container hero-grid">
         <div class="hero-left">
-          <div class="hero-badge">
-            <span class="pulse-dot"></span>
-            <span>YOUR TECHNOLOGY &amp; INNOVATION PARTNER</span>
-          </div>
           <h1 class="h1-bold hero-title">TMA Explainable AI Framework</h1>
           <h6 class="h6-semi hero-subtitle">
             From Black-Box Models to Transparent, Auditable Decisions - built with User-Friendly interface and human oversight.
@@ -308,7 +304,7 @@
             <div class="why-card-body">
               <span class="why-tag">Opaque Decisions</span>
               <h3 class="why-question">Why did AI make this decision?</h3>
-              <p class="card-desc">Understand the reasoning behind AI decisions instead of receiving an unexplained raw probability score.</p>
+              <p class="card-desc">Understand the reasoning behind AI decisions instead of receiving an unexplained raw yes/no result.</p>
             </div>
           </article>
 
@@ -321,7 +317,7 @@
             <div class="why-card-body">
               <span class="why-tag">Governance &amp; Validation</span>
               <h3 class="why-question">Can we validate and challenge AI decisions?</h3>
-              <p class="card-desc">Review, verify, and challenge outcomes with defensible reasons for every approval, referral, or decline.</p>
+              <p class="card-desc">Review, verify, and challenge outcomes with defensible reasons for every approval or decline.</p>
             </div>
           </article>
 
@@ -358,7 +354,6 @@
             <div class="prism-visual-card">
               <div class="prism-visual-header">
                 <span class="tag-pill blue">From Black Box to Auditable Transparency</span>
-                <p>XAI bridges model accuracy with Risk, Audit &amp; Operations - converting opaque parameters into SHAP drivers, confidence bounds, and audit trails.</p>
               </div>
               <div class="prism-image-wrap">
                 <img src="assets/blackbox-to-glassbox.jpg" alt="Black-box AI transformed through Explainable AI prism into transparent glass-box analytics and shield" />
@@ -374,7 +369,6 @@
             <div class="ml-vs-xai-unified">
               <div class="unified-col trad-col">
                 <div class="unified-head">
-                  <span class="qa-badge red">HOW?</span>
                   <strong>Traditional ML (Black Box)</strong>
                 </div>
                 <div class="compact-flow">
@@ -383,11 +377,14 @@
                   <span>Learned Function</span><i>&rarr;</i>
                   <span class="cf-end red">Raw Decision</span>
                 </div>
-                <ul class="compact-qa-list red">
-                  <li>Why did you do that? Why not something else?</li>
-                  <li>When do you succeed or fail?</li>
-                  <li>When can I trust you &amp; how do I correct errors?</li>
-                </ul>
+                <div class="unified-qa-row">
+                  <div class="qa-callout-badge red">HOW?</div>
+                  <ul class="compact-qa-list red">
+                    <li>Why did you do that? Why not something else?</li>
+                    <li>When do you succeed or fail?</li>
+                    <li>When can I trust you &amp; how do I correct errors?</li>
+                  </ul>
+                </div>
               </div>
 
               <div class="unified-divider" aria-hidden="true">
@@ -396,7 +393,6 @@
 
               <div class="unified-col xai-col">
                 <div class="unified-head">
-                  <span class="qa-badge green">GOT IT</span>
                   <strong>Explainable AI (Glass Box)</strong>
                 </div>
                 <div class="compact-flow">
@@ -405,11 +401,14 @@
                   <span class="cf-mid">Explainable Model</span><i>&rarr;</i>
                   <span class="cf-end green">Explanation UI</span>
                 </div>
-                <ul class="compact-qa-list green">
-                  <li>I understand <strong>why</strong> &amp; <strong>why not</strong> another decision</li>
-                  <li>I know <strong>when you succeed</strong> and <strong>when you fail</strong></li>
-                  <li>I know <strong>when to trust</strong> and <strong>how to correct errors</strong></li>
-                </ul>
+                <div class="unified-qa-row">
+                  <div class="qa-callout-badge green">GOT IT</div>
+                  <ul class="compact-qa-list green">
+                    <li>I understand <strong>why</strong> &amp; <strong>why not</strong> another decision</li>
+                    <li>I know <strong>when you succeed</strong> and <strong>when you fail</strong></li>
+                    <li>I know <strong>when to trust</strong> and <strong>how to correct errors</strong></li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
@@ -772,80 +771,179 @@
     <section class="section section-white" id="case-studies" data-section-name="Case Studies">
       <div class="my-container">
         <header class="section-header" data-reveal>
-          <h2 class="h2-bold">Real-World Production Case Studies</h2>
+          <h2 class="h2-bold">Case Studies</h2>
           <p class="section-desc">
-            Explore how TMA's Explainable AI framework operates in production - including live SHAP diagnostics, global feature sensitivity, and threshold routing.
+            Explore how TMA applies Explainable AI across enterprise operations - click a card to preview core metrics and charts, or click <strong>Explore more</strong> for full architecture and diagnostics.
           </p>
         </header>
 
-        <!-- Case Study Switcher -->
-        <div class="cs-tabs-bar" data-reveal role="tablist">
-          <button class="cs-tab-btn active" data-cs="credit" role="tab" aria-selected="true">
-            <span class="cs-tag-num">CASE STUDY 01</span>
-            <strong>Commercial Credit Risk Assessment</strong>
-            <span class="cs-domain">ANZ Non-Bank Lender &bull; Asset Finance</span>
-          </button>
-          <button class="cs-tab-btn" data-cs="fmcg" role="tab" aria-selected="false">
-            <span class="cs-tag-num">CASE STUDY 02</span>
-            <strong>FMCG Demand Forecasting &amp; S&amp;OP</strong>
-            <span class="cs-domain">Leading Vietnamese FMCG &bull; 1,000+ SKUs</span>
-          </button>
+        <!-- 3-Card Case Study Grid / Interactive Tab Selector (Reference KMiADW Style) -->
+        <div class="cs-cards-grid" data-reveal role="tablist" aria-label="Case Study Projects">
+          <!-- Card 1: Commercial Credit Risk -->
+          <article class="cs-card active" data-cs="credit" role="tab" aria-selected="true" tabindex="0">
+            <div class="cs-card-banner">
+              <div class="cs-banner-left">
+                <h4>Explainable AI for Commercial Credit Risk</h4>
+                <span class="cs-domain-pill coral">Finance &amp; Lending</span>
+              </div>
+              <div class="cs-banner-art" aria-hidden="true">
+                <svg viewBox="0 0 120 110" fill="none">
+                  <path d="M60 96L12 69L60 42L108 69L60 96Z" fill="#dcebff" stroke="#9ec5ff" stroke-width="1.2"/>
+                  <path d="M60 18L92 35V63L60 80L28 63V35L60 18Z" fill="#ffffff" stroke="#2b7fff" stroke-width="1.5"/>
+                  <path d="M60 48L92 35M60 48V80M60 48L28 35" stroke="#7fb8ff" stroke-width="1.2"/>
+                  <rect x="42" y="52" width="8" height="16" rx="2" fill="#2ba6ff"/>
+                  <rect x="53" y="42" width="8" height="26" rx="2" fill="#0094ff"/>
+                  <circle cx="84" cy="70" r="14" fill="#00b87a" stroke="#ffffff" stroke-width="2"/>
+                  <path d="M78 70L82 74L90 65" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+            <div class="cs-card-body">
+              <h3 class="cs-card-title">Commercial Credit Risk Assessment</h3>
+              <div class="cs-tags">
+                <span>Explainable AI</span><span>LightGBM</span><span>TreeSHAP</span><span>Score 0–800</span>
+              </div>
+              <p class="cs-excerpt">
+                Automates commercial credit underwriting with calibrated risk scoring, explainable decision drivers, and auditable policy compliance.
+              </p>
+              <button type="button" class="cs-explore-btn" data-modal-open="credit">
+                <span>Explore more</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2: FMCG Demand Forecasting -->
+          <article class="cs-card" data-cs="fmcg" role="tab" aria-selected="false" tabindex="0">
+            <div class="cs-card-banner">
+              <div class="cs-banner-left">
+                <h4>Explainable AI for FMCG Demand Forecasting</h4>
+                <span class="cs-domain-pill lime">Supply Chain &amp; S&amp;OP</span>
+              </div>
+              <div class="cs-banner-art" aria-hidden="true">
+                <svg viewBox="0 0 120 110" fill="none">
+                  <path d="M60 96L12 69L60 42L108 69L60 96Z" fill="#dcebff" stroke="#9ec5ff" stroke-width="1.2"/>
+                  <rect x="28" y="24" width="64" height="44" rx="8" fill="#ffffff" stroke="#2b7fff" stroke-width="1.5"/>
+                  <path d="M36 56L48 45L58 50L70 34L82 40" stroke="#0094ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="70" cy="34" r="3.5" fill="#00b87a"/>
+                  <rect x="36" y="72" width="16" height="10" rx="2" fill="#54b7ff"/>
+                  <rect x="56" y="72" width="16" height="10" rx="2" fill="#0094ff"/>
+                  <rect x="76" y="72" width="16" height="10" rx="2" fill="#0d1c53"/>
+                </svg>
+              </div>
+            </div>
+            <div class="cs-card-body">
+              <h3 class="cs-card-title">FMCG Demand Forecasting &amp; S&amp;OP</h3>
+              <div class="cs-tags">
+                <span>1,000+ SKUs</span><span>5-Group SHAP</span><span>What-If Simulation</span><span>LLM Narrative</span>
+              </div>
+              <p class="cs-excerpt">
+                Delivers transparent SKU-level demand forecasts with plain-language drivers and What-If simulations to align S&amp;OP decisions.
+              </p>
+              <button type="button" class="cs-explore-btn" data-modal-open="fmcg">
+                <span>Explore more</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3: Customer Data Platform -->
+          <article class="cs-card" data-cs="cdp" role="tab" aria-selected="false" tabindex="0">
+            <div class="cs-card-banner">
+              <div class="cs-banner-left">
+                <h4>Explainable AI for Customer Data Platform</h4>
+                <span class="cs-domain-pill indigo">Retail &amp; Omnichannel CDP</span>
+              </div>
+              <div class="cs-banner-art" aria-hidden="true">
+                <svg viewBox="0 0 120 110" fill="none">
+                  <path d="M60 96L12 69L60 42L108 69L60 96Z" fill="#dcebff" stroke="#9ec5ff" stroke-width="1.2"/>
+                  <circle cx="60" cy="48" r="22" fill="#ffffff" stroke="#5a57d6" stroke-width="1.6"/>
+                  <circle cx="60" cy="42" r="6.5" fill="#0094ff"/>
+                  <path d="M48 58C48 52.5 53 49 60 49C67 49 72 52.5 72 58" stroke="#0d1c53" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="28" cy="48" r="7" fill="#e6f4ff" stroke="#0094ff" stroke-width="1.3"/>
+                  <circle cx="92" cy="48" r="7" fill="#e6f4ff" stroke="#0094ff" stroke-width="1.3"/>
+                  <path d="M35 48H38M82 48H85" stroke="#54b7ff" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+            <div class="cs-card-body">
+              <h3 class="cs-card-title">Customer Data Platform (360&deg; AI Insights)</h3>
+              <div class="cs-tags">
+                <span>360&deg; Profile</span><span>Dynamic Segmentation</span><span>Churn &amp; CLV</span><span>AWS Lakehouse</span>
+              </div>
+              <p class="cs-excerpt">
+                Consolidates omnichannel customer data into a 360&deg; profile with explainable CLV, proactive churn prediction, and AI product recommendations.
+              </p>
+              <button type="button" class="cs-explore-btn" data-modal-open="cdp">
+                <span>Explore more</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </article>
         </div>
 
-        <!-- ===== CASE STUDY 1: COMMERCIAL CREDIT RISK ===== -->
+        <!-- ===== BASIC SUMMARY & CORE CHART PREVIEW PER SELECTED TAB ===== -->
+        <!-- Tab 1 Summary: Credit Risk -->
         <div class="cs-panel active" id="cs-credit">
-          <div class="kpi-row">
-            <div class="kpi-card">
-              <div class="kpi-val">0.91</div>
-              <div class="kpi-label">ROC AUC</div>
-              <p>Clean separation across Instant Pass, Manual Pass &amp; Fail</p>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-val">85% <span>| 0.87</span></div>
-              <div class="kpi-label">Accuracy &amp; F1-Score</div>
-              <p>Balanced classification across credit risk bands</p>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-val">89%</div>
-              <div class="kpi-label">Pass Precision</div>
-              <p>Reliable automated screening for instant approvals</p>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-val">100%</div>
-              <div class="kpi-label">Audit Trail Coverage</div>
-              <p>Every decision backed by SHAP drivers &amp; hard-rule logs</p>
-            </div>
-          </div>
-
-          <div class="workflow-strip">
-            <div class="wf-title">Underwriting Workflow (80% Automated Pass/Fail &bull; 20% Low-Confidence Routed to Analysts)</div>
-            <div class="wf-steps">
-              <span>1. Broker Submission</span><i>&rarr;</i>
-              <span>2. Origination Portal</span><i>&rarr;</i>
-              <span>3. Registry Checks</span><i>&rarr;</i>
-              <span class="active">4. TMA Credit Scoring</span><i>&rarr;</i>
-              <span>5. Approve / Refer / Decline</span><i>&rarr;</i>
-              <span>6. Loan Servicing</span>
-            </div>
-          </div>
-
-          <!-- Interactive Live Credit Prediction & Sanitized SHAP Waterfall (0-800) -->
-          <div class="interactive-demo-card">
-            <div class="demo-header">
+          <div class="cs-summary-shell">
+            <div class="cs-summary-head">
               <div>
-                <span class="demo-pill">Interactive Explainability Demo &bull; Score Range 0–800</span>
-                <h3>Live Credit Prediction &amp; SHAP Waterfall Breakdown</h3>
+                <span class="demo-pill">Case Study 01 &bull; Quick Overview</span>
+                <h3>Commercial Credit Risk Assessment</h3>
+                <p class="cs-summary-desc">Automates commercial credit underwriting with calibrated risk scoring, explainable decision drivers, and auditable policy compliance.</p>
               </div>
-              <div class="demo-case-selector">
-                <button class="case-sim-btn active" data-sim="demo">Manual Review (540 / 800)</button>
-                <button class="case-sim-btn" data-sim="instant">Instant Pass (725 / 800)</button>
-                <button class="case-sim-btn" data-sim="fail">High Risk / Rule Flag (310 / 800)</button>
+              <button type="button" class="btn-primary cs-open-modal-cta" data-modal-open="credit">
+                <span>Explore Full Details &amp; Diagnostics</span>
+                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="kpi-row">
+              <div class="kpi-card">
+                <div class="kpi-val">0.91</div>
+                <div class="kpi-label">ROC AUC</div>
+                <p>Clean separation across Instant Pass, Manual Review &amp; Fail</p>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">85% <span>| 0.87</span></div>
+                <div class="kpi-label">Accuracy &amp; F1-Score</div>
+                <p>Balanced classification across credit risk bands</p>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">89%</div>
+                <div class="kpi-label">Pass Precision</div>
+                <p>Reliable automated screening for straight-through approvals</p>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">100%</div>
+                <div class="kpi-label">Audit Trail Coverage</div>
+                <p>Every decision backed by SHAP drivers &amp; hard-rule logs</p>
               </div>
             </div>
 
-            <div class="demo-split">
-              <!-- Left: Sanitized Analyst Decision UI -->
+            <p class="cs-preview-lead">
+              <strong>Explainable Decision Output:</strong> For every application, the system delivers both the prediction and the complete underlying evidence - calibrated score, confidence level, policy checks, and exact SHAP drivers behind the outcome.
+            </p>
+
+            <!-- Compact Live Preview: Score Summary + Basic Waterfall SVG -->
+            <div class="demo-split cs-basic-preview">
               <div class="sim-analyst-ui">
+                <div class="demo-header compact-dh">
+                  <h4>Sample Credit Decision (0–800)</h4>
+                  <div class="demo-case-selector">
+                    <button class="case-sim-btn active" data-sim="demo">Review (540)</button>
+                    <button class="case-sim-btn" data-sim="instant">Pass (725)</button>
+                    <button class="case-sim-btn" data-sim="fail">Fail (310)</button>
+                  </div>
+                </div>
                 <div class="sim-status-banner" id="simBanner">Prediction updated successfully &bull; 0 hard-rule violations.</div>
                 <div class="sim-top-metrics">
                   <div class="sim-metric">
@@ -854,20 +952,18 @@
                   </div>
                   <div class="sim-metric">
                     <span class="sm-lbl">CREDIT SCORE (0–800)</span>
-                    <strong class="sm-score" id="simScore">540</strong>
+                    <strong class="sm-score" id="simScore">540 / 800</strong>
                   </div>
                   <div class="sim-metric">
-                    <span class="sm-lbl">FINAL PROBABILITY</span>
+                    <span class="sm-lbl">PROBABILITY</span>
                     <strong class="sm-prob" id="simProb">0.560</strong>
                   </div>
                 </div>
-
                 <div class="sim-conf-row">
                   <span>Confidence (Threshold Distance)</span>
                   <div class="sim-conf-track"><div class="sim-conf-fill" id="simConfFill" style="width: 72%"></div></div>
                   <strong id="simConfVal">72%</strong>
                 </div>
-
                 <div class="sim-drivers-pills">
                   <div>
                     <span class="dp-label">Positive Drivers (+)</span>
@@ -878,20 +974,11 @@
                     <div class="dp-list" id="simNegPills"></div>
                   </div>
                 </div>
-
-                <div class="shap-waterfall-box">
-                  <div class="sw-header">
-                    <span>SHAP Local Contribution Breakdown</span>
-                    <span id="swBaseline">Base E[f(X)] = 0.500 &rarr; f(x) = 0.560</span>
-                  </div>
-                  <div class="sw-rows" id="shapRows"></div>
-                </div>
               </div>
 
-              <!-- Right: Dynamic SVG Waterfall + Score Calibration Gauge (0-800) -->
               <div class="sim-reference-media">
                 <div class="wf-svg-header">
-                  <h4>Cumulative Waterfall &amp; Score Gauge (0–800)</h4>
+                  <h4>SHAP Waterfall &amp; Score Gauge (0–800)</h4>
                   <span id="wfGaugeLabel">Score: 540 / 800 &bull; Manual Review Band</span>
                 </div>
                 <div class="score-gauge-wrap">
@@ -905,170 +992,140 @@
                   </div>
                 </div>
                 <svg id="waterfallSvg" class="waterfall-svg" viewBox="0 0 480 300" role="img" aria-label="Interactive SHAP Waterfall Chart"></svg>
-</div>
+              </div>
             </div>
           </div>
+        </div>
 
-          <!-- Embedded Credit Risk Diagnostics: A2 Global Behavior & Sensitivity + A3 Performance & Threshold Routing -->
-          <div class="credit-diagnostics-block">
-            <div class="cd-header">
+        <!-- Tab 2 Summary: FMCG Demand Forecasting -->
+        <div class="cs-panel" id="cs-fmcg">
+          <div class="cs-summary-shell">
+            <div class="cs-summary-head">
               <div>
-                <span class="demo-pill">Model Risk Management &amp; Validation</span>
-                <h3>Credit Scoring Diagnostics: Sensitivity &amp; Threshold Calibration</h3>
+                <span class="demo-pill">Case Study 02 &bull; Quick Overview</span>
+                <h3>FMCG Demand Forecasting &amp; S&amp;OP</h3>
+                <p class="cs-summary-desc">Delivers transparent SKU-level demand forecasts with plain-language drivers and What-If simulations to align S&amp;OP decisions.</p>
               </div>
-              <div class="diag-tabs" role="tablist">
-                <button class="diag-tab active" data-diag="sensitivity" role="tab" aria-selected="true">Global Behavior &amp; Sensitivity</button>
-                <button class="diag-tab" data-diag="performance" role="tab" aria-selected="false">Performance &amp; Threshold Routing</button>
+              <button type="button" class="btn-primary cs-open-modal-cta" data-modal-open="fmcg">
+                <span>Explore Full Details &amp; What-If Lab</span>
+                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="kpi-row">
+              <div class="kpi-card">
+                <div class="kpi-val">81.3%</div>
+                <div class="kpi-label">Hero SKU Win Rate</div>
+                <p>Outperformed manual S&amp;OP plan on 13 of 16 Class-A SKUs</p>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">-30.4%</div>
+                <div class="kpi-label">WMAPE Error Drop</div>
+                <p>Reduced aggregate error from 70.6% to 40.2% (4% on steady SKUs)</p>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">118 &rarr; 5</div>
+                <div class="kpi-label">Plain Feature Mapping</div>
+                <p>100% of ML &amp; external variables mapped to 5 S&amp;OP drivers</p>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">-41.1%</div>
+                <div class="kpi-label">Over-Forecast Cut</div>
+                <p>Eliminated 18,018 cases of excess forecast volume (4-week setup)</p>
               </div>
             </div>
 
-            <!-- Sub-Tab: Global Behavior & Sensitivity (A2) -->
-            <div class="diag-panel active" id="diag-sensitivity">
-              <div class="diag-2-grid">
-                <div class="diag-chart-card">
-                  <h4>Global Feature Importance (Top Common Credit Drivers)</h4>
-                  <p>Mean |SHAP value| across the portfolio validates directional business logic without exposing proprietary schema names.</p>
-                  <div class="global-shap-bars" id="globalShapBars"></div>
+            <div class="demo-split cs-basic-preview">
+              <div class="fmcg-simulator">
+                <div class="fmcg-forecast-banner">
+                  <div>
+                    <span class="ff-sub">NORTH REGION &bull; WEEK 35 FORECAST</span>
+                    <div class="ff-num"><strong>5,416</strong> <span>cases</span></div>
+                  </div>
+                  <div class="ff-ai-quote">
+                    "77% base trend + 18% Mid-Autumn surge + 3% outlet coverage - 2% price effect."
+                  </div>
                 </div>
-                <div class="diag-chart-card">
-                  <h4>PDP &amp; ICE Feature Sensitivity</h4>
-                  <p>Red dashed average curve confirms non-linear risk step-downs while gray ICE curves expose individual edge cases.</p>
-                  <img src="assets/eval-pdp-ice.png" alt="Partial Dependence and Individual Conditional Expectation Curves" />
-                </div>
-              </div>
-            </div>
-
-            <!-- Sub-Tab: Performance & Threshold Routing (A3) -->
-            <div class="diag-panel" id="diag-performance">
-              <div class="metrics-table-wrap">
-                <table class="metrics-table">
-                  <thead>
-                    <tr>
-                      <th>ROC AUC</th>
-                      <th>Accuracy</th>
-                      <th>Precision (Pass)</th>
-                      <th>Recall (Pass)</th>
-                      <th>Precision (Fail)</th>
-                      <th>Recall (Fail)</th>
-                      <th>F1-Score</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><strong>0.911</strong></td>
-                      <td><strong>0.85</strong></td>
-                      <td><strong>0.89</strong></td>
-                      <td><strong>0.85</strong></td>
-                      <td><strong>0.81</strong></td>
-                      <td><strong>0.86</strong></td>
-                      <td><strong>0.87</strong></td>
-                    </tr>
-                  </tbody>
-                </table>
+                <div class="fmcg-drivers-list" id="fmcgBasicDrivers"></div>
               </div>
 
-              <div class="routing-bands">
-                <div class="band-card fail">
-                  <span class="band-range">Low Band (&lt; 0.50 &bull; Score &lt; 400)</span>
-                  <h4>Automated Fail Flagged</h4>
-                  <p>High-risk cluster flagged with explicit negative risk drivers and hard-rule audit logs.</p>
+              <div class="sim-reference-media">
+                <div class="wf-svg-header">
+                  <h4>12-Week Forecast &amp; Planner UI</h4>
+                  <span>SKU 65020034 &bull; Explainable Drivers</span>
                 </div>
-                <div class="band-card mid">
-                  <span class="band-range">Middle Band (0.50 – 0.70 &bull; Score 400–560)</span>
-                  <h4>Analyst Manual Review</h4>
-                  <p>Borderline files routed to underwriters with full SHAP positive/negative driver breakdown.</p>
-                </div>
-                <div class="band-card pass">
-                  <span class="band-range">High Band (&gt; 0.70 &bull; Score &gt; 560)</span>
-                  <h4>Instant Fast-Track Pass</h4>
-                  <p>Clear separation of Instant Pass candidates suitable for straight-through approval.</p>
-                </div>
-              </div>
-
-              <div class="diag-2-grid">
-                <div class="diag-chart-card">
-                  <h4>ROC Curve &amp; Optimal Threshold</h4>
-                  <img src="assets/eval-roc-curve.png" alt="ROC Curve with AUC 0.9111" />
-                </div>
-                <div class="diag-chart-card">
-                  <h4>Predicted Score Distribution by Class</h4>
-                  <img src="assets/eval-score-dist.png" alt="Score Distribution across Fail, Manual Pass, and Instant Pass" />
+                <div class="media-frame">
+                  <img src="assets/ui-demand-forecast.png" alt="Live Demand Planner Interface with 12-week forecast curve and explanatory factors" />
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- ===== CASE STUDY 2: FMCG DEMAND FORECASTING ===== -->
-        <div class="cs-panel" id="cs-fmcg">
-          <div class="kpi-row">
-            <div class="kpi-card">
-              <div class="kpi-val">81.3%</div>
-              <div class="kpi-label">Hero SKU Win Rate</div>
-              <p>Outperformed manual S&amp;OP plan on 13 of 16 Class-A SKUs</p>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-val">-30.4%</div>
-              <div class="kpi-label">WMAPE Error Drop</div>
-              <p>Reduced aggregate error from 70.6% down to 40.2% (4% on steady SKUs)</p>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-val">118 &rarr; 5</div>
-              <div class="kpi-label">Plain Feature Mapping</div>
-              <p>100% of ML &amp; external variables mapped to 5 S&amp;OP business drivers</p>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-val">-41.1%</div>
-              <div class="kpi-label">Over-Forecast Cut</div>
-              <p>Eliminated 18,018 cases of excess forecast volume (4-week setup)</p>
-            </div>
-          </div>
-
-          <div class="interactive-demo-card">
-            <div class="demo-header">
+        <!-- Tab 3 Summary: Customer Data Platform -->
+        <div class="cs-panel" id="cs-cdp">
+          <div class="cs-summary-shell">
+            <div class="cs-summary-head">
               <div>
-                <span class="demo-pill">Interactive What-If &amp; Plain-Language AI Demo</span>
-                <h3>SKU 65020034 &bull; Answering "Why Does Week 35 Peak?"</h3>
+                <span class="demo-pill">Case Study 03 &bull; Asia &bull; Since 2020 &bull; 15 Resources</span>
+                <h3>Customer Data Platform - 360&deg; Profile, Monetary Trend &amp; Churn AI</h3>
+                <p class="cs-summary-desc">Consolidates omnichannel customer data into a 360&deg; profile with explainable CLV, proactive churn prediction, and AI product recommendations.</p>
               </div>
-              <button class="btn-secondary-sm" id="resetFmcgBtn">Reset Week 35 Baseline</button>
+              <button type="button" class="btn-primary cs-open-modal-cta" data-modal-open="cdp">
+                <span>Explore Full 360&deg; CDP &amp; AWS Stack</span>
+                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
             </div>
 
-            <div class="demo-split">
-              <div class="fmcg-simulator">
-                <div class="fmcg-forecast-banner">
-                  <div>
-                    <span class="ff-sub">NORTH REGION &bull; WEEK 35 FORECAST</span>
-                    <div class="ff-num"><strong id="fmcgForecastVal">5,416</strong> <span>cases</span></div>
-                  </div>
-                  <div class="ff-ai-quote" id="fmcgNarrative">
-                    "77% base trend + 18% Mid-Autumn surge + 3% outlet coverage - 2% price effect."
-                  </div>
-                </div>
+            <div class="kpi-row">
+              <div class="kpi-card">
+                <div class="kpi-val">360&deg;</div>
+                <div class="kpi-label">Unified Customer View</div>
+                <p>Consolidates web, mobile apps, CRM/POS, offline stores &amp; social</p>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">15</div>
+                <div class="kpi-label">Engineering Resources</div>
+                <p>Production enterprise engagement in Asia since 2020</p>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">100%</div>
+                <div class="kpi-label">Explainable Churn &amp; CLV</div>
+                <p>Every segment, churn score &amp; next-best-action backed by clear behavioral drivers</p>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">3 AI</div>
+                <div class="kpi-label">Explainable Engines</div>
+                <p>Dynamic Segmentation, CLV &amp; Churn Risk + Deep Recommendations</p>
+              </div>
+            </div>
 
-                <div class="fmcg-drivers-list" id="fmcgDriversList"></div>
-
-                <div class="whatif-controls">
-                  <h4>Live What-If Simulation Controls (10 External &amp; Market Variables)</h4>
-                  <div class="slider-row">
-                    <label for="sliderPromo">Promotion Discount Depth (<span id="valPromo">10</span>%)</label>
-                    <input type="range" id="sliderPromo" min="0" max="40" value="10" />
-                  </div>
-                  <div class="slider-row">
-                    <label for="sliderSeason">Lunar / Holiday Surge Factor (<span id="valSeason">18</span>%)</label>
-                    <input type="range" id="sliderSeason" min="0" max="35" value="18" />
-                  </div>
-                  <div class="slider-row">
-                    <label for="sliderWeather">Weather / Storm Impact (<span id="valWeather">0</span>%)</label>
-                    <input type="range" id="sliderWeather" min="-20" max="15" value="0" />
-                  </div>
-                </div>
+            <div class="cdp-overview-split">
+              <div class="cdp-insights-card">
+                <h4>From Raw ML Predictions to Actionable Customer Insights</h4>
+                <p class="cdp-insight-lead">
+                  All outputs from AI models - including dynamic customer segmentation, Customer Lifetime Value (CLV), churn risk prediction, and product recommendations - are analyzed and translated into clear, business-ready insights across a single 360&deg; dashboard.
+                </p>
+                <ul class="cdp-insight-list">
+                  <li><strong>360&deg; Profile &amp; Segmentation:</strong> Unifies omnichannel touchpoints, activity heatmaps, and ML-driven behavioral segments.</li>
+                  <li><strong>Spending &amp; Lifecycle Trends:</strong> Tracks monetary vs. frequency curves alongside next-month spending forecasts.</li>
+                  <li><strong>Proactive Churn Alerts:</strong> Surfaces high-risk churn signals early so retention teams can act immediately.</li>
+                  <li><strong>AI Product Recommendations:</strong> Delivers personalized product suggestions paired with real-time journey logs.</li>
+                </ul>
               </div>
 
               <div class="sim-reference-media">
-                <div class="media-frame">
-                  <img src="assets/ui-demand-forecast.png" alt="Live Demand Planner Interface with 12-week forecast curve, explanatory factors, and TMA AI Assistant" />
+                <div class="wf-svg-header">
+                  <h4>Unified 360&deg; CDP &amp; AI Insights Overview</h4>
+                  <span>Profile &bull; Heatmap &bull; Device Split &bull; Timeline</span>
                 </div>
-                <p class="media-caption">Live Demand Planner portal with 12-week forecast curve, 5-group SHAP breakdown, What-If simulation, and TMA AI Assistant.</p>
+                <div class="media-frame">
+                  <img src="assets/cdp-dashboard-overview.png" alt="Unified 360 Customer Data Platform Dashboard combining profile, spending trends, AI predictions, recommendations, activity heatmap, channel split, and timeline" />
+                </div>
               </div>
             </div>
           </div>
@@ -1076,15 +1133,400 @@
       </div>
     </section>
 
+    <!-- ==================== NEAR-FULLSCREEN CASE STUDY DETAIL MODAL ==================== -->
+    <div class="cs-modal-backdrop" id="csModalBackdrop" aria-hidden="true">
+      <div class="cs-modal" role="dialog" aria-modal="true" aria-labelledby="csModalTitle">
+        <div class="cs-modal-header">
+          <div class="cs-modal-title-group">
+            <span class="demo-pill" id="csModalBadge">Case Study Deep Dive</span>
+            <h3 id="csModalTitle">Case Study Details</h3>
+          </div>
+          <div class="cs-modal-actions">
+            <div class="cs-modal-switcher">
+              <button type="button" class="cs-m-pill" data-modal-switch="credit">01. Credit Risk</button>
+              <button type="button" class="cs-m-pill" data-modal-switch="fmcg">02. FMCG Forecast</button>
+              <button type="button" class="cs-m-pill" data-modal-switch="cdp">03. Customer Data Platform</button>
+            </div>
+            <button type="button" class="cs-modal-close" id="csModalClose" aria-label="Close Case Study Details">&times;</button>
+          </div>
+        </div>
+
+        <div class="cs-modal-body" id="csModalBody">
+          <!-- Modal Detail 1: Commercial Credit Risk -->
+          <div class="cs-modal-pane" id="modal-pane-credit">
+            <div class="modal-section-block">
+              <h4>1. Client Context &amp; Business Challenges vs. TMA Solutions</h4>
+              <div class="modal-2col">
+                <div class="modal-card rose-tint">
+                  <h5>Business Challenges</h5>
+                  <ul>
+                    <li>Fragmented loan, servicing, credit bureau, collateral &amp; registry data.</li>
+                    <li>Slow manual underwriting reviews delaying broker turnaround.</li>
+                    <li>Static finance matrix unable to capture non-linear risk patterns.</li>
+                    <li>Strict lending audit needs requiring defensible approval/decline reasons.</li>
+                  </ul>
+                </div>
+                <div class="modal-card blue-tint">
+                  <h5>TMA Explainable AI Solutions</h5>
+                  <ul>
+                    <li>Unified data warehouse consolidating all sources into 1 feature mart.</li>
+                    <li>Automated ML credit scorecard routing 80% Pass/Fail &amp; 20% borderline cases.</li>
+                    <li>Calibrated ML model learning hidden non-linear risk signals.</li>
+                    <li>Real-time SHAP explanations, 0–800 score, confidence &amp; 8 deterministic hard rules.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-section-block">
+              <h4>2. Underwriting Workflow &amp; Implementation Architecture</h4>
+              <div class="workflow-strip">
+                <div class="wf-title">End-to-End Underwriting Pipeline (ANZ Non-Bank Lender &bull; Asset Finance)</div>
+                <div class="wf-steps">
+                  <span>1. Broker Submission</span><i>&rarr;</i>
+                  <span>2. Origination Portal</span><i>&rarr;</i>
+                  <span>3. Registry Checks</span><i>&rarr;</i>
+                  <span class="active">4. TMA Credit Scoring</span><i>&rarr;</i>
+                  <span>5. Approve / Refer / Decline</span><i>&rarr;</i>
+                  <span>6. Loan Servicing</span>
+                </div>
+              </div>
+              <div class="cs-arch-3col">
+                <div class="cs-arch-box">
+                  <div class="cab-head">1. Data &amp; Features <span>(Snowflake)</span></div>
+                  <ul>
+                    <li>Enterprise Database</li>
+                    <li>3rd Party Data Sources</li>
+                    <li>Credit Profiles &amp; Registry Reports</li>
+                  </ul>
+                </div>
+                <div class="cs-arch-box highlight">
+                  <div class="cab-head">2. Hybrid Decision &amp; XAI <span>(Azure ML)</span></div>
+                  <ul>
+                    <li>LightGBM ML Scorecard Model</li>
+                    <li>Deterministic Policy Path (8 Hard Rules)</li>
+                    <li>Real-Time TreeSHAP Explanation Layer</li>
+                  </ul>
+                </div>
+                <div class="cs-arch-box">
+                  <div class="cab-head">3. Structured Decision &amp; UI <span>(Power BI &amp; Web)</span></div>
+                  <ul>
+                    <li>Credit Validation REST API</li>
+                    <li>Loan Risk Analyst UI (Score 0–800, Confidence, Drivers)</li>
+                    <li>Audit &amp; Portfolio BI Logging</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-section-block">
+              <h4>3. Full Local SHAP Breakdown (Common Credit Factors)</h4>
+              <div class="modal-card">
+                <div class="shap-waterfall-box" style="border-top:none; padding-top:0;">
+                  <div class="sw-header">
+                    <span>Local Feature Attribution (Synced with Selected Profile)</span>
+                    <span id="modalSwBaseline">Base E[f(X)] = 0.500 &rarr; f(x) = 0.560</span>
+                  </div>
+                  <div class="sw-rows" id="modalShapRows"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-section-block">
+              <h4>4. Model Risk Management: Sensitivity &amp; Threshold Calibration (A2 &amp; A3)</h4>
+              <div class="cd-header" style="margin-bottom:14px;">
+                <div class="diag-tabs" role="tablist">
+                  <button class="diag-tab active" data-diag="sensitivity" role="tab" aria-selected="true">Global Behavior &amp; Sensitivity</button>
+                  <button class="diag-tab" data-diag="performance" role="tab" aria-selected="false">Performance &amp; Threshold Routing</button>
+                </div>
+              </div>
+
+              <div class="diag-panel active" id="diag-sensitivity">
+                <div class="diag-2-grid">
+                  <div class="diag-chart-card">
+                    <h4>Global Feature Importance</h4>
+                    <p><b>What it reveals: </b>Combines global feature importance ranking with how high (red) vs. low (blue) feature values shift risk across every loan. Showing and help determine which is the "converting point".</p>
+                    <div class="global-shap-bars" id="globalShapBars"></div>
+                  </div>
+                  <div class="diag-chart-card">
+                    <h4>PDP &amp; ICE Feature Sensitivity</h4>
+                    <p>Beside developing model, TMA provides a full deep Data Analysis Report regarding provided historical data</p>
+                    <img src="assets/eval-pdp-ice.png" alt="Partial Dependence and Individual Conditional Expectation Curves" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="diag-panel" id="diag-performance">
+                <div class="metrics-table-wrap">
+                  <table class="metrics-table">
+                    <thead>
+                      <tr>
+                        <th>ROC AUC</th>
+                        <th>Accuracy</th>
+                        <th>Precision (Pass)</th>
+                        <th>Recall (Pass)</th>
+                        <th>Precision (Fail)</th>
+                        <th>Recall (Fail)</th>
+                        <th>F1-Score</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>0.911</strong></td>
+                        <td><strong>0.85</strong></td>
+                        <td><strong>0.89</strong></td>
+                        <td><strong>0.85</strong></td>
+                        <td><strong>0.81</strong></td>
+                        <td><strong>0.86</strong></td>
+                        <td><strong>0.87</strong></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="routing-bands">
+                  <div class="band-card fail">
+                    <span class="band-range">Low Band (&lt; 0.50 &bull; Score &lt; 400)</span>
+                    <h4>Automated Fail Flagged</h4>
+                    <p>High-risk cluster flagged with explicit negative risk drivers and hard-rule audit logs.</p>
+                  </div>
+                  <div class="band-card mid">
+                    <span class="band-range">Middle Band (0.50 – 0.70 &bull; Score 400–560)</span>
+                    <h4>Analyst Manual Review</h4>
+                    <p>Borderline files routed to underwriters with full SHAP positive/negative driver breakdown.</p>
+                  </div>
+                  <div class="band-card pass">
+                    <span class="band-range">High Band (&gt; 0.70 &bull; Score &gt; 560)</span>
+                    <h4>Instant Fast-Track Pass</h4>
+                    <p>Clear separation of Instant Pass candidates suitable for straight-through approval.</p>
+                  </div>
+                </div>
+
+                <div class="diag-2-grid">
+                  <div class="diag-chart-card">
+                    <h4>ROC Curve &amp; Optimal Threshold</h4>
+                    <img src="assets/eval-roc-curve.png" alt="ROC Curve with AUC 0.9111" />
+                  </div>
+                  <div class="diag-chart-card">
+                    <h4>Predicted Score Distribution by Class</h4>
+                    <img src="assets/eval-score-dist.png" alt="Score Distribution across Fail, Manual Pass, and Instant Pass" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal Detail 2: FMCG Demand Forecasting -->
+          <div class="cs-modal-pane" id="modal-pane-fmcg">
+            <div class="modal-section-block">
+              <h4>1. Client Context &amp; Business Challenges vs. TMA Solutions</h4>
+              <div class="modal-2col">
+                <div class="modal-card rose-tint">
+                  <h5>Business Challenges</h5>
+                  <ul>
+                    <li>Fragmented ERP, DMS, WMS, and manual Excel spreadsheets across &gt;1,000 SKUs.</li>
+                    <li>Black-box forecasts left S&amp;OP planners asking "Why did the forecast spike?"</li>
+                    <li>Volatile Lunar holidays (Tet, Mid-Autumn), weather &amp; trade-loading distortions.</li>
+                    <li>Sales &amp; Factory friction debating forecast numbers with gut feel.</li>
+                  </ul>
+                </div>
+                <div class="modal-card blue-tint">
+                  <h5>TMA Explainable AI Solutions</h5>
+                  <ul>
+                    <li>Unified Data Lakehouse &amp; automated Unit-of-Measure (UoM) normalization.</li>
+                    <li>Maps 118 engineered math features into 5 plain-language business drivers.</li>
+                    <li>Dynamic What-If simulation &amp; outlier distortion filtering.</li>
+                    <li>TMA AI Assistant + objective SHAP data aligning S&amp;OP &amp; ATP orders.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-section-block">
+              <h4>2. Implementation Architecture (4-Week Production Stack)</h4>
+              <div class="cs-arch-3col">
+                <div class="cs-arch-box">
+                  <div class="cab-head">1. Data &amp; Features <span>(On-Prem / Lakehouse)</span></div>
+                  <ul>
+                    <li>ERP, DMS &amp; WMS Integration</li>
+                    <li>External &amp; Lunar Calendar Data</li>
+                    <li>118 Engineered Features (UoM Normalized)</li>
+                  </ul>
+                </div>
+                <div class="cs-arch-box highlight">
+                  <div class="cab-head">2. Forecasting &amp; XAI Engine <span>(LightGBM + SHAP + LLM)</span></div>
+                  <ul>
+                    <li>Multi-Horizon Model (4–12 Weeks)</li>
+                    <li>5 Plain-Language Business Drivers (%)</li>
+                    <li>LLM Narrative &amp; Operational Matrix</li>
+                  </ul>
+                </div>
+                <div class="cs-arch-box">
+                  <div class="cab-head">3. Decision Portal &amp; AI Advisor <span>(Web &amp; API)</span></div>
+                  <ul>
+                    <li>SKU Explain JSON REST API</li>
+                    <li>Interactive 12-Week Demand &amp; What-If UI</li>
+                    <li>TMA AI Assistant &amp; ATP Risk Alerts</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-section-block">
+              <div class="demo-header">
+                <h4>3. Interactive What-If Simulation &amp; Plain-Language AI Demo (SKU 65020034)</h4>
+                <button class="btn-secondary-sm" id="resetFmcgBtn">Reset Week 35 Baseline</button>
+              </div>
+              <div class="demo-split">
+                <div class="fmcg-simulator">
+                  <div class="fmcg-forecast-banner">
+                    <div>
+                      <span class="ff-sub">NORTH REGION &bull; WEEK 35 FORECAST</span>
+                      <div class="ff-num"><strong id="fmcgForecastVal">5,416</strong> <span>cases</span></div>
+                    </div>
+                    <div class="ff-ai-quote" id="fmcgNarrative">
+                      "77% base trend + 18% Mid-Autumn surge + 3% outlet coverage - 2% price effect."
+                    </div>
+                  </div>
+                  <div class="fmcg-drivers-list" id="fmcgDriversList"></div>
+                  <div class="whatif-controls">
+                    <h4>Live What-If Simulation Controls (10 External &amp; Market Variables)</h4>
+                    <div class="slider-row">
+                      <label for="sliderPromo">Promotion Discount Depth (<span id="valPromo">10</span>%)</label>
+                      <input type="range" id="sliderPromo" min="0" max="40" value="10" />
+                    </div>
+                    <div class="slider-row">
+                      <label for="sliderSeason">Lunar / Holiday Surge Factor (<span id="valSeason">18</span>%)</label>
+                      <input type="range" id="sliderSeason" min="0" max="35" value="18" />
+                    </div>
+                    <div class="slider-row">
+                      <label for="sliderWeather">Weather / Storm Impact (<span id="valWeather">0</span>%)</label>
+                      <input type="range" id="sliderWeather" min="-20" max="15" value="0" />
+                    </div>
+                  </div>
+                </div>
+                <div class="sim-reference-media">
+                  <div class="media-frame">
+                    <img src="assets/ui-demand-forecast.png" alt="Live Demand Planner Interface with 12-week forecast curve and TMA AI Assistant" />
+                  </div>
+                  <p class="media-caption">Live Demand Planner portal with 12-week forecast curve, 5-group SHAP breakdown, What-If simulation, and TMA AI Assistant.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal Detail 3: Customer Data Platform -->
+          <div class="cs-modal-pane" id="modal-pane-cdp">
+            <div class="modal-section-block">
+              <h4>1. Project Scope &amp; Customer Needs vs. TMA Values &amp; Achievements</h4>
+              <div class="cdp-meta-pills">
+                <span><strong>Region:</strong> Asia</span>
+                <span><strong>Timeline:</strong> Since 2020</span>
+                <span><strong>Team Size:</strong> 15 Resources</span>
+                <span><strong>Focus:</strong> Sales, Marketing &amp; Customer Service 360&deg; Hub</span>
+              </div>
+              <div class="modal-2col">
+                <div class="modal-card rose-tint">
+                  <h5>Customer Needs</h5>
+                  <ul>
+                    <li>Consolidate fragmented customer data from multiple touchpoints into a single 360-degree view of each individual.</li>
+                    <li>Support dynamic segmentation options and personalized marketing across web, mobile, and offline channels.</li>
+                    <li>Provide one unified analytical dashboard for sales, marketing, and customer service teams.</li>
+                  </ul>
+                </div>
+                <div class="modal-card blue-tint">
+                  <h5>TMA Values &amp; Achievements</h5>
+                  <ul>
+                    <li><strong>Omnichannel Data Collection:</strong> Gathers data from web, mobile apps, CRM/POS, offline stores, and social media into one hub.</li>
+                    <li><strong>360&deg; Profile with AI Insights:</strong> Integrates unified profiles with activity heatmaps and AI-driven Customer Lifetime Value (CLV).</li>
+                    <li><strong>ML-Driven Dynamic Segmentation:</strong> Behavioral, demographic, and intention-based segmentation models.</li>
+                    <li><strong>AI Product Recommendation:</strong> Deep learning personalized suggestions across web and mobile apps.</li>
+                    <li><strong>Proactive Churn Prediction:</strong> Predictive analytics flagging high-risk churn early for targeted retention.</li>
+                    <li><strong>Full-Lifecycle Personalization:</strong> Automated tailored experiences from initial engagement to retention.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-section-block">
+              <h4>2. Cloud Lakehouse Architecture &amp; Technology Stack</h4>
+              <div class="cs-arch-3col">
+                <div class="cs-arch-box">
+                  <div class="cab-head">1. Ingestion &amp; Storage <span>(AWS)</span></div>
+                  <ul>
+                    <li>AWS Kinesis Data Firehose (Real-time streams)</li>
+                    <li>AWS S3 Data Lake &amp; AWS RDS</li>
+                    <li>Amazon DynamoDB (Low-latency profile lookup)</li>
+                  </ul>
+                </div>
+                <div class="cs-arch-box highlight">
+                  <div class="cab-head">2. Big Data &amp; ML Engine <span>(Spark + Python)</span></div>
+                  <ul>
+                    <li>AWS Glue, AWS EMR &amp; AWS Lambda</li>
+                    <li>PySpark &amp; Python (CLV, Churn &amp; Segmentation)</li>
+                    <li>Explainable driver scores for retention triggers</li>
+                  </ul>
+                </div>
+                <div class="cs-arch-box">
+                  <div class="cab-head">3. Backend &amp; 360&deg; Portal <span>(Web &amp; API)</span></div>
+                  <ul>
+                    <li>Java Spring Boot, JOOQ, Flyway &amp; SQL</li>
+                    <li>ReactJS Unified 360&deg; Customer Dashboard</li>
+                    <li>Recommendation Carousel &amp; Activity Timeline</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-section-block">
+              <h4>3. Live CDP 360&deg; Dashboard Views (From Production Engagement)</h4>
+              <div class="cdp-gallery-lead">
+                <div class="diag-chart-card">
+                  <h4>Customer 360&deg; Profile, Spending KPIs, Next-Month AI Predictions &amp; Product Recommendations</h4>
+                  <p>Unified individual profile combining demographic &amp; dynamic segment tags, lifetime spend (9,000,000 VNĐ), Monetary/Frequency trend, next-month churn/spend predictions, and deep learning product recommendations.</p>
+                  <div class="media-frame">
+                    <img src="assets/cdp-profile-overview.png" alt="CDP Customer 360 Profile, Spending Metrics, Monetary Frequency Chart, AI Predictions and Product Recommendation" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="cdp-gallery-3col">
+                <div class="diag-chart-card">
+                  <h4>Activity Heatmap</h4>
+                  <p>Time-of-day &times; day-of-week engagement matrix with pageview and session metrics.</p>
+                  <div class="media-frame">
+                    <img src="assets/cdp-activity-heatmap.png" alt="CDP Activity Heatmap across Morning, Afternoon, Evening, and Night" />
+                  </div>
+                </div>
+
+                <div class="diag-chart-card">
+                  <h4>Device, Channel &amp; Online Activities</h4>
+                  <p>Smartphone/Computer &amp; Online/Offline splits alongside source, campaign, and keyword logs.</p>
+                  <div class="media-frame">
+                    <img src="assets/cdp-device-channel.png" alt="CDP Preferred Device Channel Split and Online Activities" />
+                  </div>
+                </div>
+
+                <div class="diag-chart-card">
+                  <h4>Omnichannel Activity Timeline</h4>
+                  <p>Chronological event stream tracking cart adds, product views, ad clicks, and purchases.</p>
+                  <div class="media-frame">
+                    <img src="assets/cdp-activity-timeline.png" alt="CDP Today and Yesterday Customer Activity Timeline" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- ==================== CTA SECTION ==================== -->
     <section class="cta-outer" id="cta" data-section-name="Contact TMA">
       <div class="my-container">
         <div class="cta-banner" data-reveal>
           <div class="cta-content">
             <h2 class="h2-bold">Explore Explainable AI Opportunities with TMA</h2>
-            <p>
-              Launch a 4-week Explainable AI PoC on your enterprise data - combining calibrated ML models, real-time SHAP/LIME explanations, deterministic rules, and 100% source code &amp; IP ownership.
-            </p>
             <div class="cta-actions">
               <a href="mailto:sales@tmasolutions.com?subject=Explainable%20AI%20Workshop%20Inquiry" class="btn-primary">
                 <span>Book an Explainable AI Workshop</span>
@@ -1093,7 +1535,7 @@
                 </svg>
               </a>
               <a href="https://www.tmasolutions.com" target="_blank" rel="noopener" class="btn-secondary">
-                <span>Visit TMA Solutions</span>
+                <span>Visit TMA Solutions Website</span>
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
                   <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
