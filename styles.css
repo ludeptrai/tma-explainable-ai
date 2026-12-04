@@ -828,6 +828,8 @@ body {
 
 [data-reveal].revealed .ip-node:nth-child(9) { transition-delay: 0.32s; }
 
+[hidden] { display: none !important; }
+
 /* ==================== SECTION 1: COMBINED WHY XAI CARDS & UNIFIED COMPARISON ==================== */
 .why-card {
   display: flex;
