@@ -1511,6 +1511,9 @@ body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
   transition: transform 0.35s ease-in-out, box-shadow 0.35s ease-in-out, border-color 0.3s ease-in-out;
 }
 
@@ -1587,8 +1590,7 @@ body {
   line-height: 1.35;
   transition: color 0.3s ease;
 }
-.cs-card:hover .cs-card-title,
-.cs-card.active .cs-card-title {
+.cs-card:hover .cs-card-title {
   color: var(--blue-primary);
 }
 
@@ -1637,6 +1639,7 @@ body {
   cursor: pointer;
   transition: color 0.25s ease, gap 0.25s ease;
 }
+.cs-card:hover .cs-explore-btn,
 .cs-explore-btn:hover {
   color: var(--navy);
   gap: 11px;
