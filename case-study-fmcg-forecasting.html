@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explainable AI for FMCG Demand Forecasting &amp; S&amp;OP | TMA AI Center</title>
+  <meta
+    name="description"
+    content="Case Study: Explainable SKU-level demand forecasting mapping 118 features into 5 plain-language business drivers with interactive What-If simulation."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed Top Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html#hero" class="brand-logo" aria-label="TMA AI Center Home">
+        <img src="assets/tma-logo.png" alt="TMA Solutions Logo" />
+        <span class="brand-sub">AI Center</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html#why-xai" class="nav-link">Why XAI</a>
+        <a href="index.html#xai-techniques" class="nav-link">Techniques</a>
+        <a href="index.html#xai-solution" class="nav-link">Solution</a>
+        <a href="index.html#xai-architecture" class="nav-link">Architecture</a>
+        <a href="index.html#xai-approach" class="nav-link">Approach</a>
+        <a href="index.html#case-studies" class="nav-link active">Case Studies</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#cta" class="btn-primary">
+          <span>Contact Us</span>
+          <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html#why-xai" class="drawer-link">Why Explainable AI</a>
+      <a href="index.html#xai-techniques" class="drawer-link">XAI Techniques</a>
+      <a href="index.html#xai-solution" class="drawer-link">TMA Solution Overview</a>
+      <a href="index.html#xai-architecture" class="drawer-link">Production Pipeline</a>
+      <a href="index.html#xai-approach" class="drawer-link">Project Approach</a>
+      <a href="index.html#case-studies" class="drawer-link">Case Studies</a>
+      <a href="#cta" class="btn-primary drawer-cta">Book an XAI Workshop</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== BREADCRUMB & HERO BANNER ==================== -->
+    <section class="cs-detail-hero" id="banner" data-section-name="Overview">
+      <div class="hero-grid-pattern" aria-hidden="true"></div>
+      <div class="cs-detail-container">
+        <nav class="cs-breadcrumb-wrap" aria-label="Breadcrumb">
+          <div class="cs-breadcrumb">
+            <a href="index.html#case-studies">Case Studies</a>
+            <span class="bc-sep" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 6L15 12L9 18" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="bc-current">FMCG Demand Forecasting &amp; S&amp;OP</span>
+          </div>
+        </nav>
+
+        <div class="cs-detail-hero-inner">
+          <h1 class="cs-detail-h1">Explainable AI for FMCG Demand Forecasting &amp; S&amp;OP</h1>
+          <div class="cs-hero-tags">
+            <span>Supply Chain &amp; S&amp;OP</span>
+            <span>1,000+ SKUs</span>
+            <span>5-Group SHAP</span>
+            <span>What-If Simulation</span>
+            <span>LLM Narrative</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OVERVIEW & STRUCTURED CASE STUDY BODY ==================== -->
+    <section class="cs-detail-section" id="overview" data-section-name="Case Study Details">
+      <div class="cs-detail-container">
+        <!-- Card 1: Overview Card -->
+        <div class="cs-detail-head-card" data-reveal>
+          <h2>Overview</h2>
+          <p class="cs-detail-lead">
+            Delivers transparent SKU-level demand forecasts with plain-language drivers and interactive What-If simulations to align S&amp;OP replenishment decisions across more than 1,000 SKUs. By translating 118 engineered forecasting variables into 5 intuitive business driver groups, planners immediately understand why demand peaks or drops and act with confidence.
+          </p>
+
+          <!-- Interactive What-If & Plain-Language AI Demo -->
+          <div class="interactive-demo-card">
+            <div class="demo-header">
+              <div>
+                <span class="demo-pill">Interactive What-If &amp; Plain-Language AI Demo</span>
+                <h3>SKU 65020034 &bull; Answering "Why Does Week 35 Peak?"</h3>
+              </div>
+              <button class="btn-secondary-sm" id="resetFmcgBtn">Reset Week 35 Baseline</button>
+            </div>
+
+            <div class="demo-split">
+              <div class="fmcg-simulator">
+                <div class="fmcg-forecast-banner">
+                  <div>
+                    <span class="ff-sub">NORTH REGION &bull; WEEK 35 FORECAST</span>
+                    <div class="ff-num"><strong id="fmcgForecastVal">5,416</strong> <span>cases</span></div>
+                  </div>
+                  <div class="ff-ai-quote" id="fmcgNarrative">
+                    "77% base trend + 18% Mid-Autumn surge + 3% outlet coverage - 2% price effect."
+                  </div>
+                </div>
+                <div class="fmcg-drivers-list" id="fmcgDriversList"></div>
+                <div class="whatif-controls">
+                  <h4>Live What-If Simulation Controls (10 External &amp; Market Variables)</h4>
+                  <div class="slider-row">
+                    <label for="sliderPromo">Promotion Discount Depth (<span id="valPromo">10</span>%)</label>
+                    <input type="range" id="sliderPromo" min="0" max="40" value="10" />
+                  </div>
+                  <div class="slider-row">
+                    <label for="sliderSeason">Lunar / Holiday Surge Factor (<span id="valSeason">18</span>%)</label>
+                    <input type="range" id="sliderSeason" min="0" max="35" value="18" />
+                  </div>
+                  <div class="slider-row">
+                    <label for="sliderWeather">Weather / Storm Impact (<span id="valWeather">0</span>%)</label>
+                    <input type="range" id="sliderWeather" min="-20" max="15" value="0" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-reference-media">
+                <div class="media-frame">
+                  <img src="assets/ui-demand-forecast.png" alt="Live Demand Planner Interface with 12-week forecast curve, explanatory factors, and TMA AI Assistant" />
+                </div>
+                <p class="media-caption">Live Demand Planner portal with 12-week forecast curve, 5-group SHAP breakdown, What-If simulation, and TMA AI Assistant.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Narrative Body Card -->
+        <div class="cs-detail-body-card" data-reveal>
+          <article class="cs-detail-item">
+            <h5>About client</h5>
+            <p>
+              A leading Vietnamese FMCG manufacturer managing over 1,000 SKUs across regional ERP, distribution (DMS), and warehouse (WMS) networks, aiming to replace fragmented spreadsheet forecasting with transparent SKU-level demand planning and S&amp;OP replenishment.
+            </p>
+            <hr />
+          </article>
+
+          <article class="cs-detail-item">
+            <h5>Customer needs</h5>
+            <ul class="cs-detail-list">
+              <li><strong>Fragmented operational systems:</strong> Data spread across ERP, DMS, WMS, and manual Excel sheets with inconsistent units of measure.</li>
+              <li><strong>Black-box AI hesitation:</strong> Planners received forecast numbers without knowing why a specific SKU surged or dropped.</li>
+              <li><strong>Lunar &amp; weather volatility:</strong> Tet, Mid-Autumn Festival, rainfall, storms, and trade-loading created sharp non-linear demand swings.</li>
+              <li><strong>S&amp;OP alignment friction:</strong> Sales and Factory teams debated weekly plans using gut feel instead of shared objective drivers.</li>
+            </ul>
+            <hr />
+          </article>
+
+          <article class="cs-detail-item">
+            <h5>Solutions</h5>
+            <p>
+              TMA deployed an end-to-end forecasting and explainability platform uniting a LightGBM multi-horizon model, 5-group SHAP attribution, dynamic What-If simulation, and an LLM-powered planner assistant.
+            </p>
+            <ul class="cs-detail-list">
+              <li><strong>Unified Lakehouse &amp; UoM normalization:</strong> Standardizes ERP, DMS, WMS, and external calendar/weather feeds into 118 engineered features.</li>
+              <li><strong>118 &rarr; 5 plain-language drivers:</strong> Maps 100% of mathematical features into 5 business groups (*Baseline Demand &amp; Trend*, *Seasonality &amp; Lunar Calendar*, *Distribution &amp; Coverage*, *Price &amp; Promotions*, and *External &amp; Market Trends*).</li>
+              <li><strong>Dynamic What-If simulation:</strong> Lets planners adjust discount depth, weather, storm, and CPI scenarios in real time with outlier distortion filtering.</li>
+              <li><strong>TMA AI Assistant &amp; SKU Explain API:</strong> Answers planner variance questions in plain words and feeds structured JSON into S&amp;OP and ATP orders.</li>
+            </ul>
+
+            <div class="cs-arch-3col cs-detail-sub-grid">
+              <div class="cs-arch-box">
+                <div class="cab-head">1. Data &amp; Features <span>(On-Prem / Lakehouse)</span></div>
+                <ul>
+                  <li>ERP, DMS &amp; WMS Integration</li>
+                  <li>External &amp; Lunar Calendar Data</li>
+                  <li>118 Engineered Features (UoM Normalized)</li>
+                </ul>
+              </div>
+              <div class="cs-arch-box highlight">
+                <div class="cab-head">2. Forecasting &amp; XAI Engine <span>(LightGBM + SHAP + LLM)</span></div>
+                <ul>
+                  <li>Multi-Horizon Model (4–12 Weeks)</li>
+                  <li>5 Plain-Language Business Drivers (%)</li>
+                  <li>LLM Narrative &amp; Operational Matrix</li>
+                </ul>
+              </div>
+              <div class="cs-arch-box">
+                <div class="cab-head">3. Decision Portal &amp; AI Advisor <span>(Web &amp; API)</span></div>
+                <ul>
+                  <li>SKU Explain JSON REST API</li>
+                  <li>Interactive 12-Week Demand &amp; What-If UI</li>
+                  <li>TMA AI Assistant &amp; ATP Risk Alerts</li>
+                </ul>
+              </div>
+            </div>
+
+            <figure class="cs-detail-figure">
+              <img src="assets/ui-demand-forecast.png" alt="Live Demand Planner Interface showing 12-week forecast curve, explanatory factors, and TMA AI Assistant" />
+              <figcaption>Production Demand Planner portal displaying the 12-week forecast curve, plain-language SHAP driver percentages, and conversational TMA AI Assistant.</figcaption>
+            </figure>
+            <hr />
+          </article>
+
+          <article class="cs-detail-item">
+            <h5>Results</h5>
+            <div class="kpi-row" style="margin-bottom: 16px;">
+              <div class="kpi-card">
+                <div class="kpi-val">81.3%</div>
+                <div class="kpi-label">Hero SKU Win Rate</div>
+                <p>Outperformed manual S&amp;OP plan on 13 of 16 Class-A SKUs</p>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">-30.4%</div>
+                <div class="kpi-label">WMAPE Error Drop</div>
+                <p>Reduced aggregate error from 70.6% to 40.2% (4% on steady SKUs)</p>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">118 &rarr; 5</div>
+                <div class="kpi-label">Plain Feature Mapping</div>
+                <p>100% of ML &amp; external variables mapped to 5 S&amp;OP drivers</p>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">-41.1%</div>
+                <div class="kpi-label">Over-Forecast Cut</div>
+                <p>Eliminated 18,018 cases of excess forecast volume (4-week setup)</p>
+              </div>
+            </div>
+            <ul class="cs-detail-list">
+              <li><strong>Cuts inventory &amp; stockout risks:</strong> Reduces over-forecasting by 41.1% (18,018 cases) and under-forecasting by 57.4% on Class-A Hero SKUs.</li>
+              <li><strong>Zero black-box hesitation:</strong> Explains weekly peaks and drops in plain business terms so planners trust forecasts and act immediately.</li>
+              <li><strong>Ready-to-deploy stack:</strong> Pre-built Data Contract, XAI engine, and ATP replenishment deployable in 4 weeks on-premises or cloud.</li>
+            </ul>
+            <hr />
+          </article>
+
+          <article class="cs-detail-item">
+            <h5>Conclusion</h5>
+            <p>
+              By translating complex multi-horizon ML signals into 5 plain-language S&amp;OP drivers and interactive What-If controls, TMA turned demand forecasting into a collaborative, auditable decision workflow deployed in just 4 weeks with zero vendor lock-in.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CTA SECTION ==================== -->
+    <section class="cta-outer" id="cta" data-section-name="Contact TMA">
+      <div class="my-container">
+        <div class="cta-banner" data-reveal>
+          <div class="cta-content">
+            <h2 class="h2-bold">Explore AI Technologies for Your Enterprise</h2>
+            <p>
+              Discover how TMA&rsquo;s AI technologies and frameworks can support your AI initiatives, from solution development to enterprise integration and deployment.
+            </p>
+            <div class="cta-actions">
+              <a href="https://tma-ai.innovation.com.vn/contact-us" target="_blank" rel="noopener" class="btn-primary">
+                <span>Contact our experts</span>
+                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="cta-illustration" aria-hidden="true">
+            <svg viewBox="0 0 320 260" fill="none">
+              <path d="M160 236L28 164L160 92L292 164L160 236Z" fill="#ffffff" fill-opacity="0.82" stroke="#54b7ff" stroke-width="1.5"/>
+              <path d="M160 222L50 162L160 102L270 162L160 222Z" fill="#e6f4ff"/>
+              <path d="M160 40L224 75V148L160 183L96 148V75L160 40Z" fill="#ffffff" fill-opacity="0.92" stroke="#0094ff" stroke-width="2"/>
+              <path d="M160 110L224 75M160 110V183M160 110L96 75" stroke="#54b7ff" stroke-width="1.5"/>
+              <rect x="118" y="114" width="14" height="32" rx="3" fill="#2ba6ff"/>
+              <rect x="138" y="96" width="14" height="50" rx="3" fill="#0094ff"/>
+              <path d="M190 92L172 101V116C172 128 179.5 138.5 190 142C200.5 138.5 208 128 208 116V101L190 92Z" fill="#44E5BA" fill-opacity="0.25" stroke="#00b87a" stroke-width="2"/>
+              <path d="M183 116L188 121L198 110" stroke="#00b87a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RELATED CASE STUDIES ==================== -->
+    <section class="related-cs-section" id="related-case-studies" data-section-name="Related Case Studies">
+      <div class="my-container">
+        <header class="section-header" data-reveal>
+          <h2 class="h2-bold">Related Case Studies</h2>
+        </header>
+
+        <div class="related-cs-grid-2" data-reveal>
+          <article class="cs-card" onclick="window.location.href='case-study-credit-risk.html'">
+            <div class="cs-card-banner">
+              <div class="cs-banner-left">
+                <h4>Explainable AI for Commercial Credit Risk</h4>
+                <span class="cs-domain-pill coral">Finance &amp; Lending</span>
+              </div>
+              <div class="cs-banner-art" aria-hidden="true">
+                <svg viewBox="0 0 120 110" fill="none">
+                  <path d="M60 96L12 69L60 42L108 69L60 96Z" fill="#dcebff" stroke="#9ec5ff" stroke-width="1.2"/>
+                  <path d="M60 18L92 35V63L60 80L28 63V35L60 18Z" fill="#ffffff" stroke="#2b7fff" stroke-width="1.5"/>
+                  <rect x="42" y="52" width="8" height="16" rx="2" fill="#2ba6ff"/>
+                  <rect x="53" y="42" width="8" height="26" rx="2" fill="#0094ff"/>
+                  <circle cx="84" cy="70" r="14" fill="#00b87a" stroke="#ffffff" stroke-width="2"/>
+                </svg>
+              </div>
+            </div>
+            <div class="cs-card-body">
+              <h3 class="cs-card-title">Commercial Credit Risk Assessment</h3>
+              <div class="cs-tags">
+                <span>Explainable AI</span><span>LightGBM</span><span>TreeSHAP</span>
+              </div>
+              <p class="cs-excerpt">
+                Automates commercial credit underwriting with calibrated risk scoring, explainable decision drivers, and auditable policy compliance.
+              </p>
+              <a href="case-study-credit-risk.html" class="cs-explore-btn">
+                <span>Explore more</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="cs-card" onclick="window.location.href='case-study-cdp.html'">
+            <div class="cs-card-banner">
+              <div class="cs-banner-left">
+                <h4>Explainable AI for Customer Data Platform</h4>
+                <span class="cs-domain-pill indigo">Retail &amp; Omnichannel CDP</span>
+              </div>
+              <div class="cs-banner-art" aria-hidden="true">
+                <svg viewBox="0 0 120 110" fill="none">
+                  <path d="M60 96L12 69L60 42L108 69L60 96Z" fill="#dcebff" stroke="#9ec5ff" stroke-width="1.2"/>
+                  <circle cx="60" cy="48" r="22" fill="#ffffff" stroke="#5a57d6" stroke-width="1.6"/>
+                  <circle cx="60" cy="42" r="6.5" fill="#0094ff"/>
+                  <path d="M48 58C48 52.5 53 49 60 49C67 49 72 52.5 72 58" stroke="#0d1c53" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+            <div class="cs-card-body">
+              <h3 class="cs-card-title">Customer Data Platform (360&deg; AI Insights)</h3>
+              <div class="cs-tags">
+                <span>360&deg; Profile</span><span>Dynamic Segmentation</span><span>Churn &amp; CLV</span>
+              </div>
+              <p class="cs-excerpt">
+                Consolidates omnichannel customer data into a 360&deg; profile with explainable CLV, proactive churn prediction, and AI product recommendations.
+              </p>
+              <a href="case-study-cdp.html" class="cs-explore-btn">
+                <span>Explore more</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="my-container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/tma-logo.png" alt="TMA Solutions" class="footer-logo" />
+        <p>TMA AI Center &bull; Building transparent, governed, enterprise-grade Explainable AI systems with full client IP ownership.</p>
+        <div class="footer-contact-links">
+          <a href="mailto:sales@tmasolutions.com">sales@tmasolutions.com</a>
+          <span>&bull;</span>
+          <a href="https://www.tmasolutions.com" target="_blank" rel="noopener">www.tmasolutions.com</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Solutions</h5>
+        <a href="index.html#why-xai">Why Explainable AI</a>
+        <a href="index.html#xai-techniques">XAI Techniques</a>
+        <a href="index.html#xai-solution">Solution Overview</a>
+        <a href="index.html#xai-architecture">Inference Pipeline</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Case Studies</h5>
+        <a href="case-study-credit-risk.html">Credit Risk Assessment</a>
+        <a href="case-study-fmcg-forecasting.html">FMCG Demand Forecasting</a>
+        <a href="case-study-cdp.html">Customer Data Platform</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Global Offices</h5>
+        <p class="office-line"><strong>Vietnam:</strong> +84 28 3995 1060</p>
+        <p class="office-line"><strong>North America:</strong> +1 844 224 4188</p>
+        <p class="office-line"><strong>Europe:</strong> +33 7 44 77 49 24</p>
+        <p class="office-line"><strong>Australia:</strong> +61 411 276 342</p>
+        <p class="office-line"><strong>Japan / Korea / SG:</strong> +81 50 5490 9867</p>
+      </div>
+    </div>
+
+    <div class="my-container footer-bottom">
+      <span>TMA AI Center &copy; 2026 All Rights Reserved</span>
+      <span>TMA Explainable AI Solutions</span>
+    </div>
+  </footer>
+
+  <nav class="dot-nav" id="dotNav" aria-label="Page Section Indicator"></nav>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to Top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M12 19V5M12 5L6 11M12 5L18 11" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>

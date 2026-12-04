@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explainable AI for Customer Data Platform (CDP) | TMA AI Center</title>
+  <meta
+    name="description"
+    content="Case Study: Omnichannel Customer Data Platform unifying 360-degree customer profiles with explainable CLV, dynamic segmentation, proactive churn prediction, and AI product recommendations."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed Top Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html#hero" class="brand-logo" aria-label="TMA AI Center Home">
+        <img src="assets/tma-logo.png" alt="TMA Solutions Logo" />
+        <span class="brand-sub">AI Center</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html#why-xai" class="nav-link">Why XAI</a>
+        <a href="index.html#xai-techniques" class="nav-link">Techniques</a>
+        <a href="index.html#xai-solution" class="nav-link">Solution</a>
+        <a href="index.html#xai-architecture" class="nav-link">Architecture</a>
+        <a href="index.html#xai-approach" class="nav-link">Approach</a>
+        <a href="index.html#case-studies" class="nav-link active">Case Studies</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#cta" class="btn-primary">
+          <span>Contact Us</span>
+          <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html#why-xai" class="drawer-link">Why Explainable AI</a>
+      <a href="index.html#xai-techniques" class="drawer-link">XAI Techniques</a>
+      <a href="index.html#xai-solution" class="drawer-link">TMA Solution Overview</a>
+      <a href="index.html#xai-architecture" class="drawer-link">Production Pipeline</a>
+      <a href="index.html#xai-approach" class="drawer-link">Project Approach</a>
+      <a href="index.html#case-studies" class="drawer-link">Case Studies</a>
+      <a href="#cta" class="btn-primary drawer-cta">Book an XAI Workshop</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== BREADCRUMB & HERO BANNER ==================== -->
+    <section class="cs-detail-hero" id="banner" data-section-name="Overview">
+      <div class="hero-grid-pattern" aria-hidden="true"></div>
+      <div class="cs-detail-container">
+        <nav class="cs-breadcrumb-wrap" aria-label="Breadcrumb">
+          <div class="cs-breadcrumb">
+            <a href="index.html#case-studies">Case Studies</a>
+            <span class="bc-sep" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 6L15 12L9 18" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="bc-current">Customer Data Platform (360&deg; AI Insights)</span>
+          </div>
+        </nav>
+
+        <div class="cs-detail-hero-inner">
+          <h1 class="cs-detail-h1">Explainable AI for Customer Data Platform</h1>
+          <div class="cs-hero-tags">
+            <span>Retail &amp; Omnichannel CDP</span>
+            <span>360&deg; Profile</span>
+            <span>Dynamic Segmentation</span>
+            <span>Churn &amp; CLV</span>
+            <span>AWS Lakehouse</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OVERVIEW & STRUCTURED CASE STUDY BODY ==================== -->
+    <section class="cs-detail-section" id="overview" data-section-name="Case Study Details">
+      <div class="cs-detail-container">
+        <!-- Card 1: Overview Card -->
+        <div class="cs-detail-head-card" data-reveal>
+          <h2>Overview</h2>
+          <p class="cs-detail-lead">
+            Consolidates omnichannel customer data into a 360-degree profile with explainable Customer Lifetime Value (CLV), proactive churn prediction, and AI product recommendations. All outputs from AI models are analyzed and translated into clear, business-ready insights across sales, marketing, and customer service within a unified dashboard.
+          </p>
+
+          <figure class="cs-detail-figure" style="margin-top: 0;">
+            <img src="assets/cdp-dashboard-overview.png" alt="Unified 360 Customer Data Platform Dashboard combining profile, spending trends, AI predictions, recommendations, activity heatmap, channel split, and timeline" />
+            <figcaption>Unified 360&deg; CDP Dashboard translating ML predictions (CLV, spending forecast, churn risk, dynamic segments, and product recommendations) into actionable business insights.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Card 2: Narrative Body Card -->
+        <div class="cs-detail-body-card" data-reveal>
+          <article class="cs-detail-item">
+            <h5>About client</h5>
+            <p>
+              An enterprise retail and omnichannel business operating in Asia, partnered with a dedicated 15-resource TMA engineering team since 2020 to build and evolve a scalable Customer Data Platform unifying online and offline customer journeys.
+            </p>
+            <div class="cdp-meta-pills" style="margin-top: 14px; margin-bottom: 0;">
+              <span><strong>Region:</strong> Asia</span>
+              <span><strong>Timeline:</strong> Since 2020</span>
+              <span><strong>Team Size:</strong> 15 Resources</span>
+              <span><strong>Focus:</strong> Sales, Marketing &amp; Customer Service 360&deg; Hub</span>
+            </div>
+            <hr />
+          </article>
+
+          <article class="cs-detail-item">
+            <h5>Customer needs</h5>
+            <ul class="cs-detail-list">
+              <li><strong>Omnichannel consolidation:</strong> Unify customer records fragmented across web, mobile apps, CRM/POS, offline stores, and social media into one 360-degree view of each individual.</li>
+              <li><strong>Dynamic segmentation &amp; personalization:</strong> Enable dynamic behavioral, demographic, and intention-based segmentation to power personalized marketing across channels.</li>
+              <li><strong>Single analytical dashboard:</strong> Deliver unified analytical reports and transparent AI insights across sales, marketing, and customer service teams.</li>
+            </ul>
+            <hr />
+          </article>
+
+          <article class="cs-detail-item">
+            <h5>Solutions</h5>
+            <p>
+              TMA architected a cloud-native AWS data lakehouse and AI insight engine that collects real-time omnichannel events, computes transparent customer metrics, and surfaces every AI output in an interactive ReactJS 360-degree portal.
+            </p>
+            <ul class="cs-detail-list">
+              <li><strong>Omnichannel Data Collection:</strong> Gathers customer data from web, mobile apps, CRM/POS, offline stores, and social media into one centralized hub.</li>
+              <li><strong>360&deg; Profile with AI Insights:</strong> Integrates unified profiles with activity heatmaps and AI-driven calculations of Customer Lifetime Value (CLV).</li>
+              <li><strong>ML-Driven Dynamic Segmentation:</strong> Deploys sophisticated Machine Learning models for behavioral, demographic, and intention-based segmentation.</li>
+              <li><strong>AI Product Recommendation:</strong> Automatically serves highly relevant and personalized product suggestions across web and app using deep learning algorithms.</li>
+              <li><strong>Proactive Churn Prediction:</strong> Uses predictive analytics to identify customers at high risk of churn, enabling timely and targeted retention strategies.</li>
+              <li><strong>Full-Lifecycle Personalization:</strong> Coordinates ML insights across all touchpoints, automating tailored content from initial engagement to retention.</li>
+            </ul>
+
+            <div class="cs-arch-3col cs-detail-sub-grid">
+              <div class="cs-arch-box">
+                <div class="cab-head">1. Ingestion &amp; Storage <span>(AWS)</span></div>
+                <ul>
+                  <li>AWS Kinesis Data Firehose (Real-time streams)</li>
+                  <li>AWS S3 Data Lake &amp; AWS RDS</li>
+                  <li>Amazon DynamoDB (Low-latency profile store)</li>
+                </ul>
+              </div>
+              <div class="cs-arch-box highlight">
+                <div class="cab-head">2. Big Data &amp; ML Engine <span>(Spark + Python)</span></div>
+                <ul>
+                  <li>AWS Glue, AWS EMR &amp; AWS Lambda</li>
+                  <li>PySpark &amp; Python (CLV, Churn &amp; Segmentation)</li>
+                  <li>Explainable retention triggers &amp; deep recos</li>
+                </ul>
+              </div>
+              <div class="cs-arch-box">
+                <div class="cab-head">3. Backend &amp; 360&deg; Portal <span>(Web &amp; API)</span></div>
+                <ul>
+                  <li>Java Spring Boot, JOOQ, Flyway &amp; SQL</li>
+                  <li>ReactJS Unified 360&deg; Customer Dashboard</li>
+                  <li>Recommendation Carousel &amp; Activity Timeline</li>
+                </ul>
+              </div>
+            </div>
+
+            <figure class="cs-detail-figure">
+              <img src="assets/cdp-profile-overview.png" alt="CDP Customer 360 Profile, Spending KPIs, Monetary Frequency Chart, AI Predictions and Product Recommendation" />
+              <figcaption>Customer 360&deg; Profile, spending metrics (9,000,000 VNĐ), Monetary/Frequency trend (Sep–Apr), next-month AI predictions, and deep learning product recommendations.</figcaption>
+            </figure>
+
+            <div class="cdp-gallery-3col" style="margin-top: 18px;">
+              <figure class="cs-detail-figure" style="margin-top: 0;">
+                <img src="assets/cdp-activity-heatmap.png" alt="CDP Activity Heatmap across Morning, Afternoon, Evening, and Night" />
+                <figcaption>Omnichannel Activity Heatmap (Mon–Sun &times; time-of-day) with pageview and average session metrics.</figcaption>
+              </figure>
+
+              <figure class="cs-detail-figure" style="margin-top: 0;">
+                <img src="assets/cdp-device-channel.png" alt="CDP Preferred Device Channel Split and Online Activities" />
+                <figcaption>Preferred Device / Channel splits (Smartphone vs. Computer, Online vs. Offline) &amp; Online Activities logs.</figcaption>
+              </figure>
+
+              <figure class="cs-detail-figure" style="margin-top: 0;">
+                <img src="assets/cdp-activity-timeline.png" alt="CDP Today and Yesterday Customer Activity Timeline" />
+                <figcaption>Real-time chronological Activity Timeline tracking cart actions, product views, ad clicks, and purchases.</figcaption>
+              </figure>
+            </div>
+            <hr />
+          </article>
+
+          <article class="cs-detail-item">
+            <h5>Results</h5>
+            <div class="kpi-row" style="margin-bottom: 16px;">
+              <div class="kpi-card">
+                <div class="kpi-val">360&deg;</div>
+                <div class="kpi-label">Unified Customer View</div>
+                <p>Consolidates web, mobile apps, CRM/POS, offline stores &amp; social</p>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">15</div>
+                <div class="kpi-label">Engineering Resources</div>
+                <p>Production enterprise engagement in Asia since 2020</p>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">100%</div>
+                <div class="kpi-label">Explainable Churn &amp; CLV</div>
+                <p>Every segment, churn score &amp; next-best-action backed by behavioral drivers</p>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">3 AI</div>
+                <div class="kpi-label">Explainable Engines</div>
+                <p>Dynamic Segmentation, CLV &amp; Churn Risk + Deep Recommendations</p>
+              </div>
+            </div>
+            <ul class="cs-detail-list">
+              <li><strong>Single source of customer truth:</strong> Sales, marketing, and service teams operate from one real-time 360-degree dashboard.</li>
+              <li><strong>Proactive retention &amp; higher conversion:</strong> Churn risk scores and deep learning recommendations convert raw behavioral streams into timely campaigns.</li>
+            </ul>
+            <hr />
+          </article>
+
+          <article class="cs-detail-item">
+            <h5>Conclusion</h5>
+            <p>
+              Combining scalable AWS data engineering with transparent ML segmentation, CLV, and churn predictions empowered enterprise teams to personalize every customer touchpoint with clear, explainable insights.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CTA SECTION ==================== -->
+    <section class="cta-outer" id="cta" data-section-name="Contact TMA">
+      <div class="my-container">
+        <div class="cta-banner" data-reveal>
+          <div class="cta-content">
+            <h2 class="h2-bold">Explore AI Technologies for Your Enterprise</h2>
+            <p>
+              Discover how TMA&rsquo;s AI technologies and frameworks can support your AI initiatives, from solution development to enterprise integration and deployment.
+            </p>
+            <div class="cta-actions">
+              <a href="https://tma-ai.innovation.com.vn/contact-us" target="_blank" rel="noopener" class="btn-primary">
+                <span>Contact our experts</span>
+                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="cta-illustration" aria-hidden="true">
+            <svg viewBox="0 0 320 260" fill="none">
+              <path d="M160 236L28 164L160 92L292 164L160 236Z" fill="#ffffff" fill-opacity="0.82" stroke="#54b7ff" stroke-width="1.5"/>
+              <path d="M160 222L50 162L160 102L270 162L160 222Z" fill="#e6f4ff"/>
+              <path d="M160 40L224 75V148L160 183L96 148V75L160 40Z" fill="#ffffff" fill-opacity="0.92" stroke="#0094ff" stroke-width="2"/>
+              <path d="M160 110L224 75M160 110V183M160 110L96 75" stroke="#54b7ff" stroke-width="1.5"/>
+              <rect x="118" y="114" width="14" height="32" rx="3" fill="#2ba6ff"/>
+              <rect x="138" y="96" width="14" height="50" rx="3" fill="#0094ff"/>
+              <path d="M190 92L172 101V116C172 128 179.5 138.5 190 142C200.5 138.5 208 128 208 116V101L190 92Z" fill="#44E5BA" fill-opacity="0.25" stroke="#00b87a" stroke-width="2"/>
+              <path d="M183 116L188 121L198 110" stroke="#00b87a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RELATED CASE STUDIES ==================== -->
+    <section class="related-cs-section" id="related-case-studies" data-section-name="Related Case Studies">
+      <div class="my-container">
+        <header class="section-header" data-reveal>
+          <h2 class="h2-bold">Related Case Studies</h2>
+        </header>
+
+        <div class="related-cs-grid-2" data-reveal>
+          <article class="cs-card" onclick="window.location.href='case-study-credit-risk.html'">
+            <div class="cs-card-banner">
+              <div class="cs-banner-left">
+                <h4>Explainable AI for Commercial Credit Risk</h4>
+                <span class="cs-domain-pill coral">Finance &amp; Lending</span>
+              </div>
+              <div class="cs-banner-art" aria-hidden="true">
+                <svg viewBox="0 0 120 110" fill="none">
+                  <path d="M60 96L12 69L60 42L108 69L60 96Z" fill="#dcebff" stroke="#9ec5ff" stroke-width="1.2"/>
+                  <path d="M60 18L92 35V63L60 80L28 63V35L60 18Z" fill="#ffffff" stroke="#2b7fff" stroke-width="1.5"/>
+                  <rect x="42" y="52" width="8" height="16" rx="2" fill="#2ba6ff"/>
+                  <rect x="53" y="42" width="8" height="26" rx="2" fill="#0094ff"/>
+                  <circle cx="84" cy="70" r="14" fill="#00b87a" stroke="#ffffff" stroke-width="2"/>
+                </svg>
+              </div>
+            </div>
+            <div class="cs-card-body">
+              <h3 class="cs-card-title">Commercial Credit Risk Assessment</h3>
+              <div class="cs-tags">
+                <span>Explainable AI</span><span>LightGBM</span><span>TreeSHAP</span>
+              </div>
+              <p class="cs-excerpt">
+                Automates commercial credit underwriting with calibrated risk scoring, explainable decision drivers, and auditable policy compliance.
+              </p>
+              <a href="case-study-credit-risk.html" class="cs-explore-btn">
+                <span>Explore more</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="cs-card" onclick="window.location.href='case-study-fmcg-forecasting.html'">
+            <div class="cs-card-banner">
+              <div class="cs-banner-left">
+                <h4>Explainable AI for FMCG Demand Forecasting</h4>
+                <span class="cs-domain-pill lime">Supply Chain &amp; S&amp;OP</span>
+              </div>
+              <div class="cs-banner-art" aria-hidden="true">
+                <svg viewBox="0 0 120 110" fill="none">
+                  <path d="M60 96L12 69L60 42L108 69L60 96Z" fill="#dcebff" stroke="#9ec5ff" stroke-width="1.2"/>
+                  <rect x="28" y="24" width="64" height="44" rx="8" fill="#ffffff" stroke="#2b7fff" stroke-width="1.5"/>
+                  <path d="M36 56L48 45L58 50L70 34L82 40" stroke="#0094ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="70" cy="34" r="3.5" fill="#00b87a"/>
+                </svg>
+              </div>
+            </div>
+            <div class="cs-card-body">
+              <h3 class="cs-card-title">FMCG Demand Forecasting &amp; S&amp;OP</h3>
+              <div class="cs-tags">
+                <span>1,000+ SKUs</span><span>5-Group SHAP</span><span>What-If Simulation</span>
+              </div>
+              <p class="cs-excerpt">
+                Delivers transparent SKU-level demand forecasts with plain-language drivers and What-If simulations to align S&amp;OP decisions.
+              </p>
+              <a href="case-study-fmcg-forecasting.html" class="cs-explore-btn">
+                <span>Explore more</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="my-container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/tma-logo.png" alt="TMA Solutions" class="footer-logo" />
+        <p>TMA AI Center &bull; Building transparent, governed, enterprise-grade Explainable AI systems with full client IP ownership.</p>
+        <div class="footer-contact-links">
+          <a href="mailto:sales@tmasolutions.com">sales@tmasolutions.com</a>
+          <span>&bull;</span>
+          <a href="https://www.tmasolutions.com" target="_blank" rel="noopener">www.tmasolutions.com</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Solutions</h5>
+        <a href="index.html#why-xai">Why Explainable AI</a>
+        <a href="index.html#xai-techniques">XAI Techniques</a>
+        <a href="index.html#xai-solution">Solution Overview</a>
+        <a href="index.html#xai-architecture">Inference Pipeline</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Case Studies</h5>
+        <a href="case-study-credit-risk.html">Credit Risk Assessment</a>
+        <a href="case-study-fmcg-forecasting.html">FMCG Demand Forecasting</a>
+        <a href="case-study-cdp.html">Customer Data Platform</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Global Offices</h5>
+        <p class="office-line"><strong>Vietnam:</strong> +84 28 3995 1060</p>
+        <p class="office-line"><strong>North America:</strong> +1 844 224 4188</p>
+        <p class="office-line"><strong>Europe:</strong> +33 7 44 77 49 24</p>
+        <p class="office-line"><strong>Australia:</strong> +61 411 276 342</p>
+        <p class="office-line"><strong>Japan / Korea / SG:</strong> +81 50 5490 9867</p>
+      </div>
+    </div>
+
+    <div class="my-container footer-bottom">
+      <span>TMA AI Center &copy; 2026 All Rights Reserved</span>
+      <span>TMA Explainable AI Solutions</span>
+    </div>
+  </footer>
+
+  <nav class="dot-nav" id="dotNav" aria-label="Page Section Indicator"></nav>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to Top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M12 19V5M12 5L6 11M12 5L18 11" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>

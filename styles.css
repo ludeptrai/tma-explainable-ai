@@ -1495,12 +1495,12 @@ body {
 .ct-card h3 { font-family: var(--font-display); font-size: 16.5px; color: var(--navy); margin-bottom: 6px; }
 .ct-card p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
 
-/* ==================== SECTION 5: 3-CARD CASE STUDIES GRID & SUMMARY + MODAL ==================== */
+/* ==================== SECTION 5: 3-CARD CASE STUDIES GRID ==================== */
 .cs-cards-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
-  margin-bottom: 28px;
+  margin-bottom: 0;
 }
 
 .cs-card {
@@ -1511,18 +1511,13 @@ body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  cursor: pointer;
   transition: transform 0.35s ease-in-out, box-shadow 0.35s ease-in-out, border-color 0.3s ease-in-out;
 }
 
 .cs-card:hover {
   transform: translateY(-4px);
+  border-color: rgba(0, 148, 255, 0.45);
   box-shadow: 0 16px 40px rgba(62, 116, 255, 0.16);
-}
-
-.cs-card.active {
-  border-color: var(--blue-primary);
-  box-shadow: 0 16px 40px rgba(0, 148, 255, 0.18);
 }
 
 .cs-card-banner {
@@ -1638,6 +1633,7 @@ body {
   font-size: 14.5px;
   font-weight: 600;
   color: var(--blue-primary);
+  text-decoration: none;
   cursor: pointer;
   transition: color 0.25s ease, gap 0.25s ease;
 }
@@ -1718,156 +1714,226 @@ body {
 .cs-arch-box li { font-size: 13px; color: var(--text-muted); padding-left: 14px; position: relative; }
 .cs-arch-box li::before { content: '›'; position: absolute; left: 0; color: var(--blue-primary); font-weight: 700; }
 
-/* ==================== NEAR-FULLSCREEN CASE STUDY POPUP MODAL ==================== */
-body.modal-open { overflow: hidden; }
+/* ==================== CASE STUDY DETAIL PAGES (REFERENCE Fa98SW / sMs1ea FORMAT) ==================== */
+.cs-detail-hero {
+  position: relative;
+  padding: calc(var(--header-height) + 46px) 0 56px;
+  background: linear-gradient(135deg, #e3f1ff 0%, #d4eaff 45%, #eaf5ff 100%);
+  overflow: hidden;
+  text-align: center;
+}
 
-.cs-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: rgba(13, 28, 83, 0.55);
-  backdrop-filter: blur(8px);
+.cs-detail-hero .hero-grid-pattern {
+  opacity: 0.7;
+}
+
+.cs-breadcrumb-wrap {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 22px;
+}
+
+.cs-breadcrumb {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  padding: 20px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease-in-out;
+  gap: 8px;
+  font-size: 16.5px;
+  line-height: 1.5;
 }
 
-.cs-modal-backdrop.open {
-  opacity: 1;
-  pointer-events: auto;
+.cs-breadcrumb a {
+  color: var(--blue-active);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
-.cs-modal {
-  width: min(1360px, 95vw);
-  height: min(900px, 92vh);
-  background: #ffffff;
-  border-radius: 20px;
-  box-shadow: 0 32px 90px rgba(13, 28, 83, 0.3);
-  border: 1px solid #dce9f8;
+.cs-breadcrumb a:hover {
+  color: var(--navy);
+}
+
+.cs-breadcrumb .bc-sep {
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+}
+
+.cs-breadcrumb .bc-current {
+  color: var(--text-dark);
+  font-weight: 400;
+}
+
+.cs-detail-hero-inner {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  transform: translateY(20px) scale(0.98);
-  transition: transform 0.35s ease-in-out;
-}
-
-.cs-modal-backdrop.open .cs-modal {
-  transform: translateY(0) scale(1);
-}
-
-.cs-modal-header {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px;
-  padding: 18px 26px;
-  background: var(--bg-slate);
-  border-bottom: 1px solid #e1ecf8;
-  flex-shrink: 0;
-}
-
-.cs-modal-title-group h3 {
-  font-family: var(--font-display);
-  font-size: 20px;
-  color: var(--navy);
-}
-
-.cs-modal-actions {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.cs-modal-switcher {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.cs-m-pill {
-  padding: 7px 13px;
-  border-radius: 8px;
-  border: 1px solid #cfe2f7;
-  background: #ffffff;
-  font-family: var(--font-body);
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--navy);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-.cs-m-pill.active, .cs-m-pill:hover {
-  background: var(--blue-primary);
-  color: #ffffff;
-  border-color: transparent;
-}
-
-.cs-modal-close {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid #d4e3f6;
-  background: #ffffff;
-  color: var(--navy);
-  font-size: 24px;
-  line-height: 1;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  transition: all 0.2s ease;
-}
-.cs-modal-close:hover {
-  background: var(--rose);
-  color: #ffffff;
-  border-color: transparent;
-}
-
-.cs-modal-body {
-  flex: 1;
-  overflow-y: auto;
-  padding: 24px 28px 32px;
-}
-
-.cs-modal-pane { display: none; animation: fadeSlideIn 0.35s ease-in-out; }
-.cs-modal-pane.active { display: block; }
-
-.modal-section-block {
-  margin-bottom: 26px;
-  padding-bottom: 22px;
-  border-bottom: 1px solid #ebf2fa;
-}
-.modal-section-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-.modal-section-block > h4 {
-  font-family: var(--font-display);
-  font-size: 16.5px;
-  color: var(--navy);
-  margin-bottom: 14px;
-}
-
-.modal-2col {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
-.modal-card {
-  background: #ffffff;
-  border: 1px solid #e2ecf8;
-  border-radius: 14px;
-  padding: 18px 20px;
+.cs-detail-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.2vw, 46px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #0b1f5c;
+  max-width: 960px;
 }
-.modal-card.rose-tint { background: #fff9fa; border-color: #f8d6dc; }
-.modal-card.blue-tint { background: #f3f9ff; border-color: #cce5ff; }
-.modal-card h5 { font-family: var(--font-display); font-size: 15px; color: var(--navy); margin-bottom: 10px; }
-.modal-card ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-.modal-card li { font-size: 13.5px; color: var(--text-dark); padding-left: 16px; position: relative; }
-.modal-card li::before { content: '•'; position: absolute; left: 2px; color: var(--blue-primary); font-weight: 700; }
-.modal-card.rose-tint li::before { color: var(--rose); }
+
+.cs-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cs-hero-tags span {
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 5px;
+  padding: 7px 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cs-detail-section {
+  background: var(--bg-slate);
+  padding: clamp(36px, 4vw, 64px) 0;
+}
+
+.cs-detail-container {
+  width: min(1169px, 100vw - 64px);
+  margin-inline: auto;
+}
+
+.cs-detail-head-card {
+  background: #ffffff;
+  border-left: 3px solid var(--blue-primary);
+  border-radius: 0 10px 10px 0;
+  padding: clamp(24px, 2.5vw, 40px);
+  box-shadow: 0 2px 12px rgba(0, 148, 255, 0.06);
+}
+
+.cs-detail-head-card h2 {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.4vw, 36px);
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.cs-detail-lead {
+  font-size: 16px;
+  color: var(--text-dark);
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.cs-detail-body-card {
+  background: #ffffff;
+  border-radius: 10px;
+  margin-top: 22px;
+  padding: clamp(24px, 2.5vw, 40px);
+  box-shadow: 0 2px 12px rgba(0, 148, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.cs-detail-item h5 {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.cs-detail-item p {
+  font-size: 15.5px;
+  color: var(--text-dark);
+  line-height: 1.65;
+}
+
+.cs-detail-item p + p,
+.cs-detail-item p + .cs-detail-list {
+  margin-top: 10px;
+}
+
+.cs-detail-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cs-detail-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 15.5px;
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.cs-detail-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: var(--blue-active);
+}
+
+.cs-detail-item hr {
+  background-color: #e8e8e8;
+  border: none;
+  height: 1px;
+  margin: clamp(20px, 2.2vw, 32px) 0;
+}
+
+.cs-detail-figure {
+  margin-top: 22px;
+  background: #fbfdff;
+  border: 1px solid #e5effa;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.cs-detail-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+.cs-detail-figure figcaption {
+  color: #848484;
+  text-align: center;
+  margin-top: 10px;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.cs-detail-sub-grid {
+  margin-top: 18px;
+}
+
+.related-cs-section {
+  background: #ffffff;
+  padding: clamp(56px, 5vw, 80px) 0;
+}
+
+.related-cs-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 980px;
+  margin-inline: auto;
+}
 
 /* CDP 360° Preview & Modal Dashboard Components */
 .cdp-preview-card {
@@ -2393,7 +2459,7 @@ body.modal-open { overflow: hidden; }
 
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
   .cs-cards-grid { grid-template-columns: repeat(2, 1fr); }
-  .compare-top, .taxonomy-grid, .demo-split, .cta-banner, .modal-2col, .cdp-gallery-3col, .cdp-overview-split { grid-template-columns: 1fr; }
+  .compare-top, .taxonomy-grid, .demo-split, .cta-banner, .cdp-gallery-3col, .cdp-overview-split, .related-cs-grid-2 { grid-template-columns: 1fr; }
   .factory-flow { grid-template-columns: 1fr; gap: 20px; }
   .factory-connector { display: none; }
 
@@ -2406,7 +2472,7 @@ body.modal-open { overflow: hidden; }
 }
 
 @media (max-width: 767px) {
-  .container, .my-container { width: calc(100vw - 32px); }
+  .container, .my-container, .cs-detail-container { width: calc(100vw - 32px); }
   .header-actions .btn-primary { display: none; }
   .hero-cards, .grid-2x2, .grid-4, .kpi-row, .cs-cards-grid, .cs-arch-3col, .tax-sub-branches,
   .diag-2-grid, .routing-bands, .footer-grid, .sim-drivers-pills, .hd-fw-items, .hd-enduser-grid, .compact-timeline,

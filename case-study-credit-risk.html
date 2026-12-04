@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explainable AI for Commercial Credit Risk Assessment | TMA AI Center</title>
+  <meta
+    name="description"
+    content="Case Study: How TMA built an explainable commercial credit scoring system with 0-800 score calibration, real-time TreeSHAP drivers, and deterministic policy rules."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed Top Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html#hero" class="brand-logo" aria-label="TMA AI Center Home">
+        <img src="assets/tma-logo.png" alt="TMA Solutions Logo" />
+        <span class="brand-sub">AI Center</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html#why-xai" class="nav-link">Why XAI</a>
+        <a href="index.html#xai-techniques" class="nav-link">Techniques</a>
+        <a href="index.html#xai-solution" class="nav-link">Solution</a>
+        <a href="index.html#xai-architecture" class="nav-link">Architecture</a>
+        <a href="index.html#xai-approach" class="nav-link">Approach</a>
+        <a href="index.html#case-studies" class="nav-link active">Case Studies</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#cta" class="btn-primary">
+          <span>Contact Us</span>
+          <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html#why-xai" class="drawer-link">Why Explainable AI</a>
+      <a href="index.html#xai-techniques" class="drawer-link">XAI Techniques</a>
+      <a href="index.html#xai-solution" class="drawer-link">TMA Solution Overview</a>
+      <a href="index.html#xai-architecture" class="drawer-link">Production Pipeline</a>
+      <a href="index.html#xai-approach" class="drawer-link">Project Approach</a>
+      <a href="index.html#case-studies" class="drawer-link">Case Studies</a>
+      <a href="#cta" class="btn-primary drawer-cta">Book an XAI Workshop</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== BREADCRUMB & HERO BANNER ==================== -->
+    <section class="cs-detail-hero" id="banner" data-section-name="Overview">
+      <div class="hero-grid-pattern" aria-hidden="true"></div>
+      <div class="cs-detail-container">
+        <nav class="cs-breadcrumb-wrap" aria-label="Breadcrumb">
+          <div class="cs-breadcrumb">
+            <a href="index.html#case-studies">Case Studies</a>
+            <span class="bc-sep" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 6L15 12L9 18" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="bc-current">Commercial Credit Risk Assessment</span>
+          </div>
+        </nav>
+
+        <div class="cs-detail-hero-inner">
+          <h1 class="cs-detail-h1">Explainable AI for Commercial Credit Risk Assessment</h1>
+          <div class="cs-hero-tags">
+            <span>Finance</span>
+            <span>Data Warehousing</span>
+            <span>Machine Learning/Deep Learning</span>
+            <span>TreeSHAP</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OVERVIEW & STRUCTURED CASE STUDY BODY ==================== -->
+    <section class="cs-detail-section" id="overview" data-section-name="Case Study Details">
+      <div class="cs-detail-container">
+        <!-- Card 1: Overview Card -->
+        <div class="cs-detail-head-card" data-reveal>
+          <h2>Overview</h2>
+          <p class="cs-detail-lead">
+            Automates commercial credit underwriting with calibrated risk scoring (0–800), real-time SHAP decision drivers, confidence-based analyst routing, and auditable policy compliance. Eighty percent of straightforward Pass/Fail applications are automated while the remaining 20% borderline cases route to risk analysts with complete feature-level evidence.
+          </p>
+
+          <!-- Interactive Credit Decision & SHAP Waterfall Preview -->
+          <div class="interactive-demo-card">
+            <div class="demo-header">
+              <div>
+                <span class="demo-pill">Interactive Explainability Demo &bull; Score Range 0–800</span>
+                <h3>Live Credit Prediction &amp; SHAP Waterfall Breakdown</h3>
+              </div>
+              <div class="demo-case-selector">
+                <button class="case-sim-btn active" data-sim="demo">Manual Review (540)</button>
+                <button class="case-sim-btn" data-sim="instant">Instant Pass (725)</button>
+                <button class="case-sim-btn" data-sim="fail">High Risk / Rule Flag (310)</button>
+              </div>
+            </div>
+
+            <div class="demo-split">
+              <div class="sim-analyst-ui">
+                <div class="sim-status-banner" id="simBanner">Prediction updated successfully &bull; 0 hard-rule violations.</div>
+                <div class="sim-top-metrics">
+                  <div class="sim-metric">
+                    <span class="sm-lbl">RESULT</span>
+                    <strong class="sm-res pass" id="simResult">PASS</strong>
+                  </div>
+                  <div class="sim-metric">
+                    <span class="sm-lbl">CREDIT SCORE (0–800)</span>
+                    <strong class="sm-score" id="simScore">540 / 800</strong>
+                  </div>
+                  <div class="sim-metric">
+                    <span class="sm-lbl">PROBABILITY</span>
+                    <strong class="sm-prob" id="simProb">0.560</strong>
+                  </div>
+                </div>
+                <div class="sim-conf-row">
+                  <span>Confidence (Threshold Distance)</span>
+                  <div class="sim-conf-track"><div class="sim-conf-fill" id="simConfFill" style="width: 72%"></div></div>
+                  <strong id="simConfVal">72%</strong>
+                </div>
+                <div class="sim-drivers-pills">
+                  <div>
+                    <span class="dp-label">Positive Drivers (+)</span>
+                    <div class="dp-list" id="simPosPills"></div>
+                  </div>
+                  <div>
+                    <span class="dp-label">Negative Drivers (-)</span>
+                    <div class="dp-list" id="simNegPills"></div>
+                  </div>
+                </div>
+                <div class="shap-waterfall-box">
+                  <div class="sw-header">
+                    <span>Local SHAP Contribution Breakdown</span>
+                    <span id="swBaseline">Base E[f(X)] = 0.500 &rarr; f(x) = 0.560</span>
+                  </div>
+                  <div class="sw-rows" id="shapRows"></div>
+                </div>
+              </div>
+
+              <div class="sim-reference-media">
+                <div class="wf-svg-header">
+                  <h4>Cumulative Waterfall &amp; Score Gauge (0–800)</h4>
+                  <span id="wfGaugeLabel">Score: 540 / 800 &bull; Manual Review Band</span>
+                </div>
+                <div class="score-gauge-wrap">
+                  <div class="sg-bar">
+                    <div class="sg-zone fail">Fail (&lt;400)</div>
+                    <div class="sg-zone mid">400–560</div>
+                    <div class="sg-zone pass">Pass (&gt;560)</div>
+                    <div class="sg-marker" id="sgMarker" style="left: 67.5%">
+                      <span id="sgMarkerVal">540</span>
+                    </div>
+                  </div>
+                </div>
+                <svg id="waterfallSvg" class="waterfall-svg" viewBox="0 0 480 300" role="img" aria-label="Interactive SHAP Waterfall Chart"></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Narrative Body Card (5 Sections Separated by <hr>) -->
+        <div class="cs-detail-body-card" data-reveal>
+          <article class="cs-detail-item">
+            <h5>About client</h5>
+            <p>
+              A leading Australia &amp; New Zealand (ANZ) non-bank lender in commercial asset finance, seeking to modernize its business workflow with in-house IP ownership and fully explainable credit assessment while keeping credit auditors in complete control.
+            </p>
+            <hr />
+          </article>
+
+          <article class="cs-detail-item">
+            <h5>Customer needs</h5>
+            <ul class="cs-detail-list">
+              <li><strong>Fragmented data sources:</strong> Loan applications, servicing history, credit reports, collateral valuations, and company registry records lived in separate systems.</li>
+              <li><strong>Slow manual underwriting:</strong> Underwriters spent excessive time manually cross-checking rules and assembling risk justifications for each broker submission.</li>
+              <li><strong>Static finance matrix limits:</strong> Legacy rule matrices could not capture non-linear risk patterns across diverse borrower profiles.</li>
+              <li><strong>Strict lending audit requirements:</strong> Credit committees and regulators required defensible, traceable reasons for every approval, referral, or decline.</li>
+            </ul>
+            <hr />
+          </article>
+
+          <article class="cs-detail-item">
+            <h5>Solutions</h5>
+            <p>
+              TMA engineered a hybrid credit scoring and explainability platform combining calibrated LightGBM models, real-time TreeSHAP explanations, and deterministic business hard rules with full source code ownership.
+            </p>
+            <ul class="cs-detail-list">
+              <li><strong>Unified feature mart:</strong> Consolidated internal loan, servicing, collateral, and third-party credit bureau data into a single 1-row-per-application Snowflake feature mart.</li>
+              <li><strong>Automated underwriting workflow:</strong> Integrated scoring directly into the 6-step pipeline (Broker Submission &rarr; Origination Portal &rarr; Registry Checks &rarr; TMA Credit Scoring &rarr; Approve/Refer/Decline &rarr; Loan Servicing).</li>
+              <li><strong>Hybrid ML &amp; deterministic hard rules:</strong> Paired a calibrated LightGBM scorecard with 8 non-negotiable business policy rules on Azure ML.</li>
+              <li><strong>Explainable analyst UI &amp; REST API:</strong> Delivered a 0–800 score, threshold-distance confidence, top positive/negative drivers, and full audit logging.</li>
+            </ul>
+
+            <div class="cs-arch-3col cs-detail-sub-grid">
+              <div class="cs-arch-box">
+                <div class="cab-head">1. Data &amp; Features <span>(Snowflake)</span></div>
+                <ul>
+                  <li>Enterprise Database</li>
+                  <li>3rd Party Data Sources</li>
+                  <li>Credit Profiles &amp; Registry Reports</li>
+                </ul>
+              </div>
+              <div class="cs-arch-box highlight">
+                <div class="cab-head">2. Hybrid Decision &amp; XAI <span>(Azure ML)</span></div>
+                <ul>
+                  <li>LightGBM ML Scorecard Model</li>
+                  <li>Deterministic Policy Path (8 Hard Rules)</li>
+                  <li>Real-Time TreeSHAP Explanation Layer</li>
+                </ul>
+              </div>
+              <div class="cs-arch-box">
+                <div class="cab-head">3. Structured Decision &amp; UI <span>(Power BI &amp; Web)</span></div>
+                <ul>
+                  <li>Credit Validation</li>
+                  <li>Audit &amp; Portfolio BI Logging</li>
+                </ul>
+              </div>
+            </div>
+
+            <figure class="cs-detail-figure">
+              <div class="diag-2-grid">
+                <div class="diag-chart-card">
+                  <h4>Global Feature Importance (Common Credit Drivers)</h4>
+                  <p>Mean |SHAP value| across the portfolio validates directional business logic without exposing proprietary schema names.</p>
+                  <div class="global-shap-bars" id="globalShapBars"></div>
+                </div>
+                <div class="diag-chart-card">
+                  <h4>PDP &amp; ICE Feature Sensitivity</h4>
+                  <p>Red dashed average curve confirms non-linear risk step-downs while gray ICE curves expose borrower-level edge cases.</p>
+                  <img src="assets/eval-pdp-ice.png" alt="Partial Dependence and Individual Conditional Expectation Curves" />
+                </div>
+              </div>
+              <figcaption>Global Behavior &amp; Feature Sensitivity Analysis validating directional logic and non-linear effects across the portfolio.</figcaption>
+            </figure>
+
+            <hr />
+          </article>
+
+          <article class="cs-detail-item">
+            <h5>Results</h5>
+            <div class="kpi-row" style="margin-bottom: 16px;">
+              <div class="kpi-card">
+                <div class="kpi-val">0.91</div>
+                <div class="kpi-label">ROC AUC</div>
+                <p>Strong separation across Instant Pass, Manual Review &amp; Fail</p>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">85% <span>| 0.87</span></div>
+                <div class="kpi-label">Accuracy &amp; F1-Score</div>
+                <p>Balanced classification across credit risk bands</p>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">89%</div>
+                <div class="kpi-label">Pass Precision</div>
+                <p>Reliable automated screening for straight-through approvals</p>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">100%</div>
+                <div class="kpi-label">Audit Trail Coverage</div>
+                <p>Every decision backed by SHAP drivers &amp; hard-rule logs</p>
+              </div>
+            </div>
+            <ul class="cs-detail-list">
+              <li><strong>Faster credit approval:</strong> Automates 80% of clear Pass/Fail cases while routing 20% low-confidence applications to analysts.</li>
+              <li><strong>Audit transparency:</strong> Underwriters immediately inspect top positive/negative drivers and highlighted hard-rule policy flags.</li>
+              <li><strong>Full client IP ownership:</strong> Repeatable in-house codebase deployed on the lender's own cloud stack with zero SaaS vendor lock-in.</li>
+            </ul>
+            <hr />
+          </article>
+
+          <article class="cs-detail-item">
+            <h5>Conclusion</h5>
+            <p>
+              By pairing calibrated gradient boosting with real-time TreeSHAP attributions and deterministic hard rules, TMA bridged predictive accuracy with credit auditability - establishing a reusable blueprint adaptable across commercial lending, fraud triage, and regulated risk scoring.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CTA SECTION ==================== -->
+    <section class="cta-outer" id="cta" data-section-name="Contact TMA">
+      <div class="my-container">
+        <div class="cta-banner" data-reveal>
+          <div class="cta-content">
+            <h2 class="h2-bold">Explore AI Technologies for Your Enterprise</h2>
+            <p>
+              Discover how TMA&rsquo;s AI technologies and frameworks can support your AI initiatives, from solution development to enterprise integration and deployment.
+            </p>
+            <div class="cta-actions">
+              <a href="https://tma-ai.innovation.com.vn/contact-us" target="_blank" rel="noopener" class="btn-primary">
+                <span>Contact our experts</span>
+                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="cta-illustration" aria-hidden="true">
+            <svg viewBox="0 0 320 260" fill="none">
+              <path d="M160 236L28 164L160 92L292 164L160 236Z" fill="#ffffff" fill-opacity="0.82" stroke="#54b7ff" stroke-width="1.5"/>
+              <path d="M160 222L50 162L160 102L270 162L160 222Z" fill="#e6f4ff"/>
+              <path d="M160 40L224 75V148L160 183L96 148V75L160 40Z" fill="#ffffff" fill-opacity="0.92" stroke="#0094ff" stroke-width="2"/>
+              <path d="M160 110L224 75M160 110V183M160 110L96 75" stroke="#54b7ff" stroke-width="1.5"/>
+              <rect x="118" y="114" width="14" height="32" rx="3" fill="#2ba6ff"/>
+              <rect x="138" y="96" width="14" height="50" rx="3" fill="#0094ff"/>
+              <path d="M190 92L172 101V116C172 128 179.5 138.5 190 142C200.5 138.5 208 128 208 116V101L190 92Z" fill="#44E5BA" fill-opacity="0.25" stroke="#00b87a" stroke-width="2"/>
+              <path d="M183 116L188 121L198 110" stroke="#00b87a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RELATED CASE STUDIES ==================== -->
+    <section class="related-cs-section" id="related-case-studies" data-section-name="Related Case Studies">
+      <div class="my-container">
+        <header class="section-header" data-reveal>
+          <h2 class="h2-bold">Related Case Studies</h2>
+        </header>
+
+        <div class="related-cs-grid-2" data-reveal>
+          <article class="cs-card" onclick="window.location.href='case-study-fmcg-forecasting.html'">
+            <div class="cs-card-banner">
+              <div class="cs-banner-left">
+                <h4>Explainable AI for FMCG Demand Forecasting</h4>
+                <span class="cs-domain-pill lime">Supply Chain &amp; S&amp;OP</span>
+              </div>
+              <div class="cs-banner-art" aria-hidden="true">
+                <svg viewBox="0 0 120 110" fill="none">
+                  <path d="M60 96L12 69L60 42L108 69L60 96Z" fill="#dcebff" stroke="#9ec5ff" stroke-width="1.2"/>
+                  <rect x="28" y="24" width="64" height="44" rx="8" fill="#ffffff" stroke="#2b7fff" stroke-width="1.5"/>
+                  <path d="M36 56L48 45L58 50L70 34L82 40" stroke="#0094ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="70" cy="34" r="3.5" fill="#00b87a"/>
+                </svg>
+              </div>
+            </div>
+            <div class="cs-card-body">
+              <h3 class="cs-card-title">FMCG Demand Forecasting &amp; S&amp;OP</h3>
+              <div class="cs-tags">
+                <span>1,000+ SKUs</span><span>5-Group SHAP</span><span>What-If Simulation</span>
+              </div>
+              <p class="cs-excerpt">
+                Delivers transparent SKU-level demand forecasts with plain-language drivers and What-If simulations to align S&amp;OP decisions.
+              </p>
+              <a href="case-study-fmcg-forecasting.html" class="cs-explore-btn">
+                <span>Explore more</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="cs-card" onclick="window.location.href='case-study-cdp.html'">
+            <div class="cs-card-banner">
+              <div class="cs-banner-left">
+                <h4>Explainable AI for Customer Data Platform</h4>
+                <span class="cs-domain-pill indigo">Retail &amp; Omnichannel CDP</span>
+              </div>
+              <div class="cs-banner-art" aria-hidden="true">
+                <svg viewBox="0 0 120 110" fill="none">
+                  <path d="M60 96L12 69L60 42L108 69L60 96Z" fill="#dcebff" stroke="#9ec5ff" stroke-width="1.2"/>
+                  <circle cx="60" cy="48" r="22" fill="#ffffff" stroke="#5a57d6" stroke-width="1.6"/>
+                  <circle cx="60" cy="42" r="6.5" fill="#0094ff"/>
+                  <path d="M48 58C48 52.5 53 49 60 49C67 49 72 52.5 72 58" stroke="#0d1c53" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+            <div class="cs-card-body">
+              <h3 class="cs-card-title">Customer Data Platform (360&deg; AI Insights)</h3>
+              <div class="cs-tags">
+                <span>360&deg; Profile</span><span>Dynamic Segmentation</span><span>Churn &amp; CLV</span>
+              </div>
+              <p class="cs-excerpt">
+                Consolidates omnichannel customer data into a 360&deg; profile with explainable CLV, proactive churn prediction, and AI product recommendations.
+              </p>
+              <a href="case-study-cdp.html" class="cs-explore-btn">
+                <span>Explore more</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="my-container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/tma-logo.png" alt="TMA Solutions" class="footer-logo" />
+        <p>TMA AI Center &bull; Building transparent, governed, enterprise-grade Explainable AI systems with full client IP ownership.</p>
+        <div class="footer-contact-links">
+          <a href="mailto:sales@tmasolutions.com">sales@tmasolutions.com</a>
+          <span>&bull;</span>
+          <a href="https://www.tmasolutions.com" target="_blank" rel="noopener">www.tmasolutions.com</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Solutions</h5>
+        <a href="index.html#why-xai">Why Explainable AI</a>
+        <a href="index.html#xai-techniques">XAI Techniques</a>
+        <a href="index.html#xai-solution">Solution Overview</a>
+        <a href="index.html#xai-architecture">Inference Pipeline</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Case Studies</h5>
+        <a href="case-study-credit-risk.html">Credit Risk Assessment</a>
+        <a href="case-study-fmcg-forecasting.html">FMCG Demand Forecasting</a>
+        <a href="case-study-cdp.html">Customer Data Platform</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Global Offices</h5>
+        <p class="office-line"><strong>Vietnam:</strong> +84 28 3995 1060</p>
+        <p class="office-line"><strong>North America:</strong> +1 844 224 4188</p>
+        <p class="office-line"><strong>Europe:</strong> +33 7 44 77 49 24</p>
+        <p class="office-line"><strong>Australia:</strong> +61 411 276 342</p>
+        <p class="office-line"><strong>Japan / Korea / SG:</strong> +81 50 5490 9867</p>
+      </div>
+    </div>
+
+    <div class="my-container footer-bottom">
+      <span>TMA AI Center &copy; 2026 All Rights Reserved</span>
+      <span>TMA Explainable AI Solutions</span>
+    </div>
+  </footer>
+
+  <nav class="dot-nav" id="dotNav" aria-label="Page Section Indicator"></nav>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to Top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M12 19V5M12 5L6 11M12 5L18 11" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
